@@ -23,9 +23,10 @@ class Document(Base):
     document_type: Mapped[str] = mapped_column(String(255))
     document_version: Mapped[str] = mapped_column(String(255))
     document_status: Mapped[str] = mapped_column(String(100))
-    document_page_count: Mapped[str] = mapped_column(String(100))
     document_description: Mapped[str] = mapped_column(String(255), index=True)
     processed_by: Mapped[str] = mapped_column(String(100))
+    content_type: Mapped[str] = mapped_column(String(255))
+    document_path: Mapped[str] = mapped_column(String(255))
     processed_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
@@ -40,3 +41,10 @@ class Document(Base):
     tenant_user: Mapped["TenantUsers"] = relationship(
         back_populates="documents", lazy="selectin"
     )
+
+    # for the default document file
+    @property
+    def document_path_url(self):
+        if self.document_path is None:
+            return "/assets/media/documents/sample.pdf"
+        return self.document_path
