@@ -33,11 +33,12 @@
         tableFeatures,
         type ColumnDef,
     } from "@tanstack/svelte-table";
+    import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
 
     let toggleOptions: boolean = $state(false);
 
     const handleToggleOptions = () => {
-        toggleOptions = !toggleOptions;
+        toggleOptions = true;
     };
 
     interface Props {
@@ -362,13 +363,16 @@
     };
 
     // for the page sizes
-    let pageSize: number[] = $state([10, 20, 30, 40, 50]);
+    let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
     <!-- for the preview card here -->
     <div
-        class="relative bg-primary-slight-black rounded-4xl h-[calc(100vh-2rem)] w-full"
+        class={[
+            "relative bg-primary-slight-black rounded-4xl h-[calc(100vh-2rem)]",
+            toggleNavigation.toggle ? "w-full" : "w-full",
+        ]}
     >
         <div class="h-full flex flex-col items-stretch justify-between">
             <!-- for the table header here -->
@@ -499,7 +503,12 @@
             </div>
 
             <!-- for the table footer here -->
-            <div class="flex items-center justify-center px-20 py-3">
+            <div class="flex items-center justify-center gap-10 px-20 py-3">
+                <div>
+                    <h1 class="first-letter:capitalize font-semibold">
+                        showing {table.getPageCount()} of {table.getRowCount()}
+                    </h1>
+                </div>
                 <div class="flex items-center gap-1">
                     <button
                         aria-label="pagination-page-1"
@@ -517,7 +526,7 @@
                         title="Previous"
                         onclick={() => table.previousPage()}
                         disabled={!table.getCanPreviousPage()}
-                        class="flex items-center justify-cneter px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                        class="flex items-center justify-center disabled:bg-white/70 px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
                     >
                         <ChevronLeftIcon height="1.3em" />
                         <span class="first-letter:capitalize">prev</span>
@@ -526,7 +535,9 @@
                     <button
                         aria-label="pagination-page-1"
                         title="Next"
-                        class="flex items-center justify-cneter px-5 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                        onclick={() => table.nextPage()}
+                        disabled={!table.getCanNextPage()}
+                        class="flex items-center justify-cneter disabled:bg-white/70 px-5 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
                     >
                         <span class="first-letter:capitalize">next</span>
                         <ChevronRightIcon height="1.3em" />
@@ -541,8 +552,28 @@
                         <span class="first-letter:capitalize">last</span>
                     </button>
                 </div>
+
+                <!-- for the range selector -->
+                <div>
+                    <select
+                        name=""
+                        id=""
+                        value={table.atoms.pagination.get().pageSize}
+                        onchange={(e) =>
+                            table.setPageSize(
+                                Number((e.target as HTMLSelectElement).value),
+                            )}
+                        class="outline-none ring-0 rounded-full px-8 border-none text-black"
+                    >
+                        {#each pageSizes as size (size)}
+                            <option value={size}>Show {size}</option>
+                        {/each}
+                    </select>
+                </div>
             </div>
         </div>
+
+        <!-- for toggling the options here -->
         <div class="absolute bottom-5 right-3">
             <button
                 aria-label="more options"
