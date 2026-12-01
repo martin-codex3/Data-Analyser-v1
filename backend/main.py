@@ -1,9 +1,8 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi_faults import FaultRegistry
 
 from app.config.database.app_database import app_database_engine, app_database_init
 from app.routes.documents.document_router import document_router
@@ -37,16 +36,16 @@ app.mount(
     name="static",
 )
 
-# for the app faults configurations
-faults = FaultRegistry(faults=[], name="Api Faults")
+base_app = APIRouter()
 
+base_app.include_router(router=roles_router, prefix="/api/roles", tags=["Roles"])
+base_app.include_router(router=tenant_routes, prefix="/api/tenants", tags=["Tenants"])
+base_app.include_router(router=users_routes, prefix="/api/users", tags=["Users"])
+base_app.include_router(
+    router=document_router, prefix="/api/documents", tags=["Documents"]
+)
 
-app.include_router(router=roles_router, prefix="/api/roles", tags=["Roles"])
-app.include_router(router=tenant_routes, prefix="/api/tenants", tags=["Tenants"])
-app.include_router(router=users_routes, prefix="/api/users", tags=["Users"])
-app.include_router(router=document_router, prefix="/api/documents", tags=["Documents"])
-
-# we will configure the cors here
+# wbase_appe will configure the cors here
 origins = ["http://localhost:5173", "http://localhost:8080"]
 
 app.add_middleware(
@@ -55,15 +54,4 @@ app.add_middleware(
     allow_origins=origins,
     allow_headers=["*"],
     allow_methods=["*"],
-)
-
-api_faults = FaultRegistry.merge(
-    faults, name="api", type_base="https://api.example.com/problems"
-)
-
-api_faults.install(
-    app=app,
-    include_http_exceptions=True,
-    include_unhandled_error=True,
-    include_validation_error=True,
 )

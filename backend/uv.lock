@@ -186,6 +186,7 @@ dependencies = [
     { name = "alembic" },
     { name = "asyncpg" },
     { name = "fastapi", extra = ["standard"] },
+    { name = "fastapi-canon" },
     { name = "phonenumbers" },
     { name = "pillow" },
     { name = "pwdlib", extra = ["argon2"] },
@@ -201,6 +202,7 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.20.0" },
     { name = "asyncpg", specifier = ">=0.32.0" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.149.0" },
+    { name = "fastapi-canon", specifier = ">=0.28.0" },
     { name = "phonenumbers", specifier = ">=9.0.41" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pwdlib", extras = ["argon2"], specifier = ">=0.3.1" },
@@ -435,6 +437,15 @@ wheels = [
 ]
 
 [[package]]
+name = "dishka"
+version = "1.10.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/97/da/b75b5fe665d16725e1d46e291c8dd4b0ed1731c7964f41087fda92f03d40/dishka-1.10.1.tar.gz", hash = "sha256:51fb624b9acc948b90f57128460061d1f3a1780121fe1c7d14c565e8bbff2083", size = 282008, upload-time = "2026-04-25T12:07:57.587Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2c/08/dd3259a319ba45c48d975caf237c830c7873a203288cb4ab186cc5bef585/dishka-1.10.1-py3-none-any.whl", hash = "sha256:84f40c1115eb391ce3fb558fd7946c5bcaf6361c35b77b7a185b7697a5720ec7", size = 120062, upload-time = "2026-04-25T12:07:59.153Z" },
+]
+
+[[package]]
 name = "dnspython"
 version = "2.9.0"
 source = { registry = "https://pypi.org/simple" }
@@ -487,6 +498,20 @@ standard = [
     { name = "pydantic-settings" },
     { name = "python-multipart" },
     { name = "uvicorn", extra = ["standard"] },
+]
+
+[[package]]
+name = "fastapi-canon"
+version = "0.28.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dishka" },
+    { name = "fastapi" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/28/98/c718ede7f42585385b1802e7a7e73b222b85d485ccaaed654f6df46529b1/fastapi_canon-0.28.0.tar.gz", hash = "sha256:9d453b773aa3459a5b01f085a9a05e766dd3d2590bb45a6c050f36cdf9aa4562", size = 458386, upload-time = "2026-11-25T07:28:47.912Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/b1/c7d1be6aeae59e02b45c69b091a66dd88f5d3163a486f0916eec807aad83/fastapi_canon-0.28.0-py3-none-any.whl", hash = "sha256:50c36cb861fb6578ebdb2f64151a7396f8c34934a503c2b171c9189979465a40", size = 543034, upload-time = "2026-11-25T07:28:46.476Z" },
 ]
 
 [[package]]

@@ -8,6 +8,7 @@ dependencies = [
     "aiosqlite>=0.22.1",
     "alembic>=1.20.0",
     "asyncpg>=0.32.0",
+    "fastapi-canon>=0.28.0",
     "fastapi[standard]>=0.149.0",
     "phonenumbers>=9.0.41",
     "pillow>=13.0.0",
