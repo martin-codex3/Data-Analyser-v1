@@ -218,15 +218,16 @@
         </div>
     </nav>
 {:else}
-    <nav
-        class="fixed h-screen w-44 flex items-center justify-center right-0 left-0"
-    >
-        <div class="border bg-primary-slight-black h-[calc(100vh-3rem)] py-3">
+    <nav class="fixed h-screen w-20 flex items-center justify-center">
+        <div
+            class="border border-gray-200/10 bg-primary-slight-black h-[calc(100vh-3rem)] py-2 overflow-hidden flex flex-col items-center justify-between gap-4"
+        >
             <!-- for the logo -->
-            <div class="main__logo">
+            <div class="">
                 <button
                     aria-label="close panel"
                     title="Close Panel"
+                    onclick={handleToggleNavigation}
                     class="flex items-center justify-center"
                 >
                     <IconLayoutSidebarRightCollapse
@@ -237,14 +238,31 @@
             </div>
 
             <!-- for the links -->
-            <div class="h-full overflow-auto"></div>
+            <div class="overflow-auto scrollbar-none">
+                <ul class="space-y-3">
+                    {#each collapsedLinks as link (link)}
+                        <li>
+                            <a
+                                href={link.to}
+                                title={link.label}
+                                class="flex items-center justify-center hover:bg-black p-2 rounded-lg transition duration-200"
+                            >
+                                <link.icon height="1.5em" class="shrink-0" />
+                            </a>
+                        </li>
+                    {/each}
+                </ul>
+            </div>
 
             <!-- for the bottom stuff here -->
+            <div>
+                <h1>hey</h1>
+            </div>
         </div>
     </nav>
 {/if}
 
-<main class={[toggleNavigation.toggle ? "ms-90 px-5" : "ms-44 px-5"]}>
+<main class={[toggleNavigation.toggle ? "ms-90 px-5" : "ms-20 px-5"]}>
     <section>
         {@render children()}
     </section>
