@@ -13,10 +13,10 @@ def upload_single_document(file: UploadFile):
 
     # we will create a unique filename
     file_txt = Path(file.filename).suffix
-    unique_filename = f"{uuid.uuid4()}{file_txt}"
+    unique_filename = f"{uuid.uuid4().hex}{file_txt}"
     filepath = DOCUMENT_UPLOAD_DIR / unique_filename
 
     with open(filepath, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    return file
+    return unique_filename

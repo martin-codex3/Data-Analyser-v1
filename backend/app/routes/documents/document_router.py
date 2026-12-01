@@ -21,7 +21,6 @@ async def upload_file(
     user_id: uuid.UUID,
     current_user: CurrentUser,
     file: UploadFile,
-    document_data: CreateDocumentSchema,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This route will be used to upload single file"""
@@ -45,14 +44,23 @@ async def upload_file(
     # we will create the directory is it does not exists
     try:
         new_file = await run_in_threadpool(upload_single_document, file=file)
-        return new_file
 
     finally:
         await file.close()
-    # we will save users data here
-    # document_data_dict = document_data.model_dump()
 
-    # # we will create a new document instances
-    # new_document = Document(
-    #     document_name = new_file.
-    # )
+    new_document = Document(
+        document_name=file.filename,
+        document_size=file.size,
+        document_version="version 1",
+        document_status="active",
+        document_description="description",
+        processed_by=f"{current_user.first_name} {current_user.last_name}",
+        document_path=new_file,
+        content_type=file.content_type,
+        tenant_user_id=current_user.id,
+    )
+
+    session.add(new_document)
+    await session.commit()
+    await session.refresh(new_document)
+    return new_document

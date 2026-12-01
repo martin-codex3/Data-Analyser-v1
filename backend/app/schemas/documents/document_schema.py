@@ -16,3 +16,5 @@ class CreateDocumentSchema(BaseModel):
     document_path: str = Field(min_length=3)
     uploaded_date: datetime = Field(default=datetime.now(UTC))
     updated_date: datetime = Field(default=datetime.now(UTC))
+    procesing_starts_at: datetime = Field(default=datetime.now(UTC))
+    procesing_ends_at: datetime = Field(default=datetime.now(UTC))
