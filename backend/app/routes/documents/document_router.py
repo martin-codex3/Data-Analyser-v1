@@ -1,12 +1,14 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile, status
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 from starlette.concurrency import run_in_threadpool
 
 from app.config.database.app_database import app_session
 from app.models.documents.document_model import Document
+from app.models.tenant_users.tenant_user import TenantUsers
 from app.schemas.documents.document_schema import CreateDocumentSchema
 from app.services.tenant_service import CurrentUser
 from app.utils.document_processing import upload_single_document
@@ -16,11 +18,12 @@ document_router = APIRouter()
 document_validator = DocumentValidator(max_size=25 * 1024 * 1024)
 
 
-@document_router.post("/upload/${user_id}")
+@document_router.post("/upload/{user_id}")
 async def upload_file(
     user_id: uuid.UUID,
     current_user: CurrentUser,
     file: UploadFile,
+    document_data: Annotated[CreateDocumentSchema, Form()],
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This route will be used to upload single file"""
@@ -41,6 +44,19 @@ async def upload_file(
             detail=" ".join(validations["errors"]),
         )
 
+    # we will attempt to get the tenant user id based on the logged in user
+    statement = await session.execute(
+        select(TenantUsers).where(TenantUsers.application_user_id == current_user.id)
+    )
+
+    tenant_user = statement.scalars().first()
+
+    if tenant_user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Tenant user not found",
+        )
+
     # we will create the directory is it does not exists
     try:
         new_file = await run_in_threadpool(upload_single_document, file=file)
@@ -50,14 +66,15 @@ async def upload_file(
 
     new_document = Document(
         document_name=file.filename,
-        document_size=file.size,
+        document_size=str(file.size),
         document_version="version 1",
         document_status="active",
-        document_description="description",
+        document_description=document_data.document_description,
         processed_by=f"{current_user.first_name} {current_user.last_name}",
         document_path=new_file,
         content_type=file.content_type,
-        tenant_user_id=current_user.id,
+        document_type=file.content_type,
+        tenant_user_id=str(tenant_user.id),
     )
 
     session.add(new_document)
