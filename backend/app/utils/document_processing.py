@@ -19,11 +19,4 @@ def upload_single_document(file: UploadFile):
     with open(filepath, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    return {
-        "success": True,
-        "filename": file.filename,
-        "size": file.size,
-        "content type": file.content_type,
-        "file path": filepath,
-        "uploaded_date": datetime.now(UTC),
-    }
+    return file

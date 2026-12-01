@@ -6,6 +6,8 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 from starlette.concurrency import run_in_threadpool
 
 from app.config.database.app_database import app_session
+from app.models.documents.document_model import Document
+from app.schemas.documents.document_schema import CreateDocumentSchema
 from app.services.tenant_service import CurrentUser
 from app.utils.document_processing import upload_single_document
 from app.utils.document_validator import DocumentValidator
@@ -19,6 +21,7 @@ async def upload_file(
     user_id: uuid.UUID,
     current_user: CurrentUser,
     file: UploadFile,
+    document_data: CreateDocumentSchema,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This route will be used to upload single file"""
@@ -43,5 +46,13 @@ async def upload_file(
     try:
         new_file = await run_in_threadpool(upload_single_document, file=file)
         return new_file
+
     finally:
         await file.close()
+    # we will save users data here
+    # document_data_dict = document_data.model_dump()
+
+    # # we will create a new document instances
+    # new_document = Document(
+    #     document_name = new_file.
+    # )
