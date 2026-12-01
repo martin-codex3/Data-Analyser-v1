@@ -148,7 +148,7 @@
                 <div class="flex items-center gap-5">
                     <img
                         src={`${PUBLIC_API_ENDPOINT}${data.user.profile_image_url}`}
-                        alt=""
+                        alt="Profile"
                         class="h-32 w-32 border-none rounded-full shrink-0"
                     />
                     <div class="space-y-3">

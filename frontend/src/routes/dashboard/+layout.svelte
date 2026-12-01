@@ -18,6 +18,7 @@
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import ClosePanelIcon from "@iconify-svelte/tabler/menu-2";
     import IconLayoutSidebarRightCollapse from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
+    import { PUBLIC_API_ENDPOINT } from "$app/env/public";
 
     let { children, data }: LayoutProps = $props();
 
@@ -220,7 +221,7 @@
 {:else}
     <nav class="fixed h-screen w-20 flex items-center justify-center">
         <div
-            class="border border-gray-200/10 bg-primary-slight-black h-[calc(100vh-3rem)] py-2 overflow-hidden flex flex-col items-center justify-between gap-4"
+            class="border border-gray-200/10 rounded-xl px-4 bg-primary-slight-black h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
         >
             <!-- for the logo -->
             <div class="">
@@ -228,7 +229,7 @@
                     aria-label="close panel"
                     title="Close Panel"
                     onclick={handleToggleNavigation}
-                    class="flex items-center justify-center"
+                    class="flex items-center justify-center cursor-pointer bg-black rounded-full p-3"
                 >
                     <IconLayoutSidebarRightCollapse
                         height="2em"
@@ -245,7 +246,12 @@
                             <a
                                 href={link.to}
                                 title={link.label}
-                                class="flex items-center justify-center hover:bg-black p-2 rounded-lg transition duration-200"
+                                class={[
+                                    "flex items-center justify-center hover:bg-black p-3 rounded-full transition duration-200",
+                                    page.url.pathname.startsWith(link.to)
+                                        ? "bg-black"
+                                        : "",
+                                ]}
                             >
                                 <link.icon height="1.5em" class="shrink-0" />
                             </a>
@@ -256,7 +262,13 @@
 
             <!-- for the bottom stuff here -->
             <div>
-                <h1>hey</h1>
+                <a href="/dashboard/account-profile">
+                    <img
+                        src={`${PUBLIC_API_ENDPOINT}${data.user.profile_image_url}`}
+                        alt="Profile"
+                        class="h-10 w-10 border-none rounded-full shrink-0"
+                    />
+                </a>
             </div>
         </div>
     </nav>
