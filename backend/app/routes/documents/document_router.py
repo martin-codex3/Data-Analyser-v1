@@ -1,5 +1,4 @@
 import uuid
-from pathlib import UnsupportedOperation
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
@@ -9,8 +8,10 @@ from starlette.concurrency import run_in_threadpool
 from app.config.database.app_database import app_session
 from app.services.tenant_service import CurrentUser
 from app.utils.document_processing import upload_single_document
+from app.utils.document_validator import DocumentValidator
 
 document_router = APIRouter()
+document_validator = DocumentValidator(max_size=25 * 1024 * 1024)
 
 
 @document_router.post("/upload/${user_id}")
@@ -29,14 +30,26 @@ async def upload_file(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will first check the document validations
+    validations = await document_validator.validate_file(file=file)
+
+    if not validations["valid"]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "message": "File validation failed",
+                "errors": validations["errors"],
+            },
+        )
+
     # we will create the directory is it does not exists
     try:
         new_file = await run_in_threadpool(upload_single_document, file=file)
         return new_file
-    except UnsupportedOperation:
+    except Exception as ex:
         raise HTTPException(
-            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-            detail="The uploaded documents are not valid",
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={"message": "Failed to save file", "errors": f"{ex}"},
         )
     finally:
         await file.close()

@@ -25,3 +25,15 @@ class DocumentValidator:
             result["errors"] = result["errors"].append(
                 "Not allowed use: .pdf, .json, .excel, .csv or .txt"
             )
+
+        # we will read the contents here
+        content = await file.read()
+        await file.seek(0)
+
+        file_size = len(content)
+        if file_size > self.max_size:
+            result["valid"] = False
+            result["errors"].append(
+                f"The uploaded file is too large the maximu size is: {self.max_size}mb"
+            )
+        return result
