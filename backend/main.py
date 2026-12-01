@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi_canon import Composition, ErrorOptions, Feature
 
 from app.config.database.app_database import app_database_engine, app_database_init
 from app.routes.documents.document_router import document_router
@@ -36,13 +37,26 @@ app.mount(
     name="static",
 )
 
-base_app = APIRouter()
+base_router = APIRouter()
 
-base_app.include_router(router=roles_router, prefix="/api/roles", tags=["Roles"])
-base_app.include_router(router=tenant_routes, prefix="/api/tenants", tags=["Tenants"])
-base_app.include_router(router=users_routes, prefix="/api/users", tags=["Users"])
-base_app.include_router(
+base_router.include_router(router=roles_router, prefix="/api/roles", tags=["Roles"])
+base_router.include_router(
+    router=tenant_routes, prefix="/api/tenants", tags=["Tenants"]
+)
+base_router.include_router(router=users_routes, prefix="/api/users", tags=["Users"])
+base_router.include_router(
     router=document_router, prefix="/api/documents", tags=["Documents"]
+)
+
+# configuring the api errors using composition
+composition = Composition(
+    features=[Feature(name="api", routers=[base_router])],
+    errors=ErrorOptions(
+        type_base="https://api.example.com/problems",
+        include_http_exceptions=True,
+        include_unhandled_error=True,
+        include_validation_error=True,
+    ),
 )
 
 # wbase_appe will configure the cors here
@@ -55,3 +69,5 @@ app.add_middleware(
     allow_headers=["*"],
     allow_methods=["*"],
 )
+
+app = composition.build(app=app)

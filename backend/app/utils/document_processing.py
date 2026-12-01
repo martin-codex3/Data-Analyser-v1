@@ -1,13 +1,22 @@
+import shutil
 from pathlib import Path
 
-from fastapi import File, UploadFile
+from fastapi import UploadFile
 
 DOCUMENT_UPLOAD_DIR = Path("static/media/documents/")
 
 
-def upload_documents(file: UploadFile = File):
+def upload_single_document(file: UploadFile):
     DOCUMENT_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-    with DOCUMENT_UPLOAD_DIR.open("wb") as original:
-        while contents := file.file.read(1024 * 1024):
-            original.write(contents)
+    filepath = DOCUMENT_UPLOAD_DIR / file.filename
+
+    with open(filepath, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    return {
+        "filename": file.filename,
+        "size": file.size,
+        "content type": file.content_type,
+        "file path": filepath,
+    }
