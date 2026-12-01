@@ -15,6 +15,7 @@
     import FilterIcon from "@iconify-svelte/tabler/filter";
     import ChevronLeftIcon from "@iconify-svelte/tabler/chevron-left";
     import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
+    import IconPlus from "@iconify-svelte/tabler/plus";
 
     import {
         columnFilteringFeature,
@@ -34,12 +35,6 @@
         type ColumnDef,
     } from "@tanstack/svelte-table";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
-
-    let toggleOptions: boolean = $state(false);
-
-    const handleToggleOptions = () => {
-        toggleOptions = true;
-    };
 
     interface Props {
         title: string;
@@ -358,12 +353,19 @@
         globalFilterFn: "includesString",
     });
 
-    const handleToggleRow = () => {
-        toggleRow = true;
-    };
-
     // for the page sizes
     let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
+
+    // opening the file uploading modal
+    let toggleFileUpload: boolean = $state(false);
+
+    const handleOpenFileUploadModal = () => {
+        toggleFileUpload = true;
+    };
+
+    const handleCloseFileUploadModal = () => {
+        toggleFileUpload = false;
+    };
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
@@ -394,18 +396,19 @@
                 <div class="flex items-center gap-3">
                     <button
                         aria-label="refresh data"
+                        title="New File"
+                        class="flex items-center justify-center gap-2 font-semibold text-sm p-2 rounded-lg bg-primary-main-orange text-black cursor-pointer transition duration-200"
+                    >
+                        <IconPlus height="1.5em" class="shrink-0" />
+                        <span class="first-letter:capitalize">new file</span>
+                    </button>
+
+                    <button
+                        aria-label="refresh data"
                         title="Refresh"
                         class="flex items-center justify-center p-2 rounded-full text-gray-300 bg-black hover:border-black/10 cursor-pointer transition duration-200"
                     >
                         <ReloadIcon height="1.5em" class="shrink-0" />
-                    </button>
-
-                    <button
-                        aria-label="filter"
-                        title="Filter"
-                        class="flex items-center justify-center p-2 rounded-full text-gray-300 bg-black cursor-pointer transition duration-200"
-                    >
-                        <FilterIcon height="1.5em" class="shrink-0" />
                     </button>
                 </div>
             </div>
@@ -479,7 +482,7 @@
                         showing {table.getPageCount()} of {table.getRowCount()}
                     </h1>
                 </div>
-                <div class="flex items-center gap-1">
+                <div class="flex items-center gap-2">
                     <button
                         aria-label="pagination-page-1"
                         title="Previous"
@@ -496,7 +499,7 @@
                         title="Next"
                         onclick={() => table.nextPage()}
                         disabled={!table.getCanNextPage()}
-                        class="flex items-center justify-cneter disabled:bg-white/70 rounded-lg px-5 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                        class="flex items-center justify-cneter disabled:bg-white/70 rounded-lg px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
                     >
                         <span class="first-letter:capitalize">next</span>
                         <ChevronRightIcon height="1.3em" />
@@ -527,21 +530,5 @@
 
 <!-- for the more options -->
 {#if toggleOptions}
-    <div class="fixed bg-black/30 inset-0">
-        <div
-            transition:fly={{ duration: 200, x: 10, y: 30 }}
-            class="absolute bottom-20 space-y-5 flex flex-col items-start px-5 py-5 right-18 bg-primary-main-black rounded-4xl w-sm border border-gray-100/10 shadows-m"
-        >
-            {#each uploadOptions as upload}
-                <button
-                    aria-label="Uploading options"
-                    title={upload.title}
-                    class="flex items-center gap-2 cursor-pointer"
-                >
-                    <upload.Icon height="1.5em" class="shrink-0" />
-                    <span>{upload.title}</span>
-                </button>
-            {/each}
-        </div>
-    </div>
+
 {/if}

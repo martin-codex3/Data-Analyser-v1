@@ -188,7 +188,7 @@
             <a
                 href="/dashboard/account-profile"
                 title="Profile"
-                class="flex items-center border border-white rounded-full text-white px-2 py-1 w-full"
+                class="flex items-center border border-gray-100/50 rounded-xl text-white px-2 py-1 w-full"
             >
                 <div class="flex items-center justify-between w-full">
                     <div class="flex items-center gap-2">
