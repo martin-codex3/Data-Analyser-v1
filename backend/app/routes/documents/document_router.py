@@ -35,21 +35,13 @@ async def upload_file(
 
     if not validations["valid"]:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail={
-                "message": "File validation failed",
-                "errors": validations["errors"],
-            },
+            status_code=400,
+            detail=" ".join(validations["errors"]),
         )
 
     # we will create the directory is it does not exists
     try:
         new_file = await run_in_threadpool(upload_single_document, file=file)
         return new_file
-    except Exception as ex:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail={"message": "Failed to save file", "errors": f"{ex}"},
-        )
     finally:
         await file.close()
