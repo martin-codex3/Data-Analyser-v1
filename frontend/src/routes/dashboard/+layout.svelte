@@ -17,6 +17,7 @@
     import { page } from "$app/state";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import ClosePanelIcon from "@iconify-svelte/tabler/menu-2";
+    import IconLayoutSidebarRightCollapse from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
 
     let { children, data }: LayoutProps = $props();
 
@@ -105,6 +106,35 @@
             .join("")
             .toUpperCase();
     });
+
+    // for the collapsed navigation
+    const collapsedLinks: Props[] = $derived([
+        {
+            to: "/dashboard",
+            label: "Dashboard",
+            icon: LayoutDashboardIcon,
+        },
+        {
+            to: "/dashboard/document-management",
+            label: "Document management",
+            icon: FolderKanbanIcon,
+        },
+        {
+            to: "/dashboard/projects",
+            label: "Projects & folders",
+            icon: FolderIcon,
+        },
+        {
+            to: "/dashboard/datasets",
+            label: "Datasets",
+            icon: DatabaseIcon,
+        },
+        {
+            to: "/dashboard/analyses",
+            label: "Analyses",
+            icon: ChartBarIcon,
+        },
+    ]);
 </script>
 
 <svelte:head>
@@ -188,12 +218,33 @@
         </div>
     </nav>
 {:else}
-    <nav class="fixed h-screen w-44">
-        <h1>hey</h1>
+    <nav
+        class="fixed h-screen w-44 flex items-center justify-center right-0 left-0"
+    >
+        <div class="border bg-primary-slight-black h-[calc(100vh-3rem)] py-3">
+            <!-- for the logo -->
+            <div class="main__logo">
+                <button
+                    aria-label="close panel"
+                    title="Close Panel"
+                    class="flex items-center justify-center"
+                >
+                    <IconLayoutSidebarRightCollapse
+                        height="2em"
+                        class="shrink-0"
+                    />
+                </button>
+            </div>
+
+            <!-- for the links -->
+            <div class="h-full overflow-auto"></div>
+
+            <!-- for the bottom stuff here -->
+        </div>
     </nav>
 {/if}
 
-<main class={[toggleNavigation.toggle ? "ms-90" : ""]}>
+<main class={[toggleNavigation.toggle ? "ms-90 px-5" : "ms-44 px-5"]}>
     <section>
         {@render children()}
     </section>
