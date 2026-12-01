@@ -18,8 +18,8 @@ class Document(Base):
         primary_key=True, default=lambda: uuid.uuid4()
     )
 
-    file_name: Mapped[str] = mapped_column(String(255), index=True)
-    file_size: Mapped[str] = mapped_column(String(255))
+    document_name: Mapped[str] = mapped_column(String(255), index=True)
+    document_size: Mapped[str] = mapped_column(String(255))
     document_type: Mapped[str] = mapped_column(String(255))
     document_version: Mapped[str] = mapped_column(String(255))
     document_status: Mapped[str] = mapped_column(String(100))
@@ -27,10 +27,7 @@ class Document(Base):
     processed_by: Mapped[str] = mapped_column(String(100))
     content_type: Mapped[str] = mapped_column(String(255))
     document_path: Mapped[str] = mapped_column(String(255))
-    processed_date: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
-    )
-    created_date: Mapped[datetime] = mapped_column(
+    updloaded_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     updated_date: Mapped[datetime] = mapped_column(
