@@ -26,4 +26,6 @@ async def upload_file(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    return {"file": file.filename, "size": file.size, "content_type": file.content_type}
+    contents = await file.read(1024 * 1024)
+
+    return {"document": contents}
