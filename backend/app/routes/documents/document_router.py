@@ -32,6 +32,7 @@ async def upload_file(
     # we will create the directory is it does not exists
     try:
         new_file = await run_in_threadpool(upload_single_document, file=file)
+        return new_file
     except UnsupportedOperation:
         raise HTTPException(
             status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
