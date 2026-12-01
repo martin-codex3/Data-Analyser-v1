@@ -1,18 +1,16 @@
-import shutil
 import uuid
-from pathlib import Path
+from pathlib import UnsupportedOperation
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
 from sqlalchemy.ext.asyncio.session import AsyncSession
+from starlette.concurrency import run_in_threadpool
 
 from app.config.database.app_database import app_session
 from app.services.tenant_service import CurrentUser
-from app.utils.document_processing import upload_documents
+from app.utils.document_processing import upload_single_document
 
 document_router = APIRouter()
-
-DOCUMENT_UPLOAD_DIR = Path("static/media/documents")
 
 
 @document_router.post("/upload/${user_id}")
@@ -32,17 +30,12 @@ async def upload_file(
         )
 
     # we will create the directory is it does not exists
-    DOCUMENT_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-
-    # we will check if the filename from the passed file is empty
-    if file.filename == "":
+    try:
+        new_file = await run_in_threadpool(upload_single_document, file=file)
+    except UnsupportedOperation:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="No file selected"
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="The uploaded documents are not valid",
         )
-
-    # we will create a unique file path here
-    filepath = DOCUMENT_UPLOAD_DIR / file.filename
-
-    # we will ope the file here
-    with open(filepath, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+    finally:
+        await file.close()
