@@ -19,6 +19,7 @@
     import ClosePanelIcon from "@iconify-svelte/tabler/menu-2";
     import IconLayoutSidebarRightCollapse from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
     import { PUBLIC_API_ENDPOINT } from "$app/env/public";
+    import { fly } from "svelte/transition";
 
     let { children, data }: LayoutProps = $props();
 
@@ -221,6 +222,8 @@
 {:else}
     <nav class="fixed h-screen w-20 flex items-center justify-center">
         <div
+            in:fly={{ y: 130, duration: 30 }}
+            out:fly={{ y: 20, x: 30, duration: 200 }}
             class="border border-gray-200/10 rounded-xl px-4 bg-primary-slight-black h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
         >
             <!-- for the logo -->

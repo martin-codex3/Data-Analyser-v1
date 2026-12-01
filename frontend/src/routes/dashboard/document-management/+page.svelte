@@ -369,6 +369,7 @@
 <div class="h-screen overflow-hidden flex items-center justify-end">
     <!-- for the preview card here -->
     <div
+        transition:fly={{ x: 50, duration: 100, y: 10 }}
         class={[
             "relative bg-primary-slight-black rounded-4xl h-[calc(100vh-2rem)]",
             toggleNavigation.toggle ? "w-full" : "w-full",
@@ -377,12 +378,6 @@
         <div class="h-full flex flex-col items-stretch justify-between">
             <!-- for the table header here -->
             <div class="flex items-center px-5 py-5 justify-between">
-                <div class="">
-                    <h1 class="text-xl font-semibold first-letter:capitalize">
-                        manage your files
-                    </h1>
-                </div>
-
                 <div class="hidden md:block">
                     <input
                         type="search"
@@ -449,10 +444,6 @@
                                         </div>
                                     </th>
                                 {/each}
-
-                                <th
-                                    class="text-start p-4 border-b border-b-white/10"
-                                ></th>
                             </tr>
                         {/each}
                     </thead>
@@ -463,14 +454,7 @@
                                 class="relative odd:bg-black/10 text-start border-b border-b-white/10"
                             >
                                 {#each rows.getAllCells() as cell (cell.id)}
-                                    <td
-                                        transition:fly={{
-                                            x: 100,
-                                            y: 40,
-                                            duration: 300,
-                                        }}
-                                        class="font-normal p-4 py-5"
-                                    >
+                                    <td class="font-normal p-4 py-5">
                                         <FlexRender {cell} />
                                     </td>
                                 {/each}
@@ -482,20 +466,6 @@
                                         </div>
                                     </td>
                                 {/if}
-
-                                <td class="border-b border-b-white/10">
-                                    <button
-                                        aria-label="more options button"
-                                        title="More Options"
-                                        onclick={handleToggleRow}
-                                        class="flex items-center justify-center cursor-pointer hover:bg-black rounded-full p-2"
-                                    >
-                                        <DotsIcon
-                                            height="1.3em"
-                                            class="shrink-0"
-                                        />
-                                    </button>
-                                </td>
                             </tr>
                         {/each}
                     </tbody>
@@ -503,7 +473,7 @@
             </div>
 
             <!-- for the table footer here -->
-            <div class="flex items-center justify-center gap-10 px-20 py-3">
+            <div class="flex items-center justify-between gap-10 px-20 py-3">
                 <div>
                     <h1 class="first-letter:capitalize font-semibold">
                         showing {table.getPageCount()} of {table.getRowCount()}
@@ -512,21 +482,10 @@
                 <div class="flex items-center gap-1">
                     <button
                         aria-label="pagination-page-1"
-                        onclick={() => table.firstPage()}
-                        disabled={!table.getCanPreviousPage()}
-                        class="flex items-center justify-cneter px-5 text-sm font-semibold py-2 bg-white text-black rounded-l-full rounded-r-lg cursor-pointer disabled:bg-white/70"
-                    >
-                        <span class="first-letter:capitalize shrink-0"
-                            >first</span
-                        >
-                    </button>
-
-                    <button
-                        aria-label="pagination-page-1"
                         title="Previous"
                         onclick={() => table.previousPage()}
                         disabled={!table.getCanPreviousPage()}
-                        class="flex items-center justify-center disabled:bg-white/70 px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                        class="flex items-center justify-center disabled:bg-white/70 rounded-lg px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
                     >
                         <ChevronLeftIcon height="1.3em" />
                         <span class="first-letter:capitalize">prev</span>
@@ -537,19 +496,10 @@
                         title="Next"
                         onclick={() => table.nextPage()}
                         disabled={!table.getCanNextPage()}
-                        class="flex items-center justify-cneter disabled:bg-white/70 px-5 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                        class="flex items-center justify-cneter disabled:bg-white/70 rounded-lg px-5 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
                     >
                         <span class="first-letter:capitalize">next</span>
                         <ChevronRightIcon height="1.3em" />
-                    </button>
-
-                    <button
-                        aria-label="pagination-page-1"
-                        onclick={() => table.lastPage()}
-                        disabled={!table.getCanLastPage()}
-                        class="flex items-center justify-center disabled:bg-white/70 px-5 text-sm font-semibold py-2 bg-white text-black rounded-r-full cursor-pointer"
-                    >
-                        <span class="first-letter:capitalize">last</span>
                     </button>
                 </div>
 
@@ -563,7 +513,7 @@
                             table.setPageSize(
                                 Number((e.target as HTMLSelectElement).value),
                             )}
-                        class="outline-none ring-0 rounded-full px-8 border-none text-black"
+                        class="outline-none ring-0 rounded-lg border-none text-black"
                     >
                         {#each pageSizes as size (size)}
                             <option value={size}>Show {size}</option>
@@ -571,29 +521,6 @@
                     </select>
                 </div>
             </div>
-        </div>
-
-        <!-- for toggling the options here -->
-        <div class="absolute bottom-5 right-3">
-            <button
-                aria-label="more options"
-                title="More Options"
-                onclick={() => handleToggleOptions}
-                class="flex items-center justify-center bg-primary-main-black rounded-full p-2 cursor-pointer border shadow-sm"
-            >
-                {#if toggleOptions}
-                    <CancelIcon
-                        height="1.5em"
-                        class={[
-                            toggleOptions
-                                ? "rotate-180 transition duration-300 shrink-0"
-                                : "shrink-0",
-                        ]}
-                    />
-                {:else}
-                    <AddIcon height="1.5em" class="shrink-0" />
-                {/if}
-            </button>
         </div>
     </div>
 </div>
