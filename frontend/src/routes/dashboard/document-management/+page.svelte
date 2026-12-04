@@ -1,7 +1,7 @@
 <script lang="ts">
     import AddIcon from "@iconify-svelte/tabler/plus";
     import CancelIcon from "@iconify-svelte/tabler/x";
-    import { fly } from "svelte/transition";
+    import { fly, slide } from "svelte/transition";
     import IconFileTypePdf from "@iconify-svelte/tabler/file-type-pdf";
     import IconFileWord from "@iconify-svelte/tabler/file-word";
     import IconFileSpreadsheet from "@iconify-svelte/tabler/file-spreadsheet";
@@ -16,6 +16,7 @@
     import ChevronLeftIcon from "@iconify-svelte/tabler/chevron-left";
     import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
     import IconPlus from "@iconify-svelte/tabler/plus";
+    import IconClose from "@iconify-svelte/tabler/x";
 
     import {
         columnFilteringFeature,
@@ -397,6 +398,7 @@
                     <button
                         aria-label="refresh data"
                         title="New File"
+                        onclick={handleOpenFileUploadModal}
                         class="flex items-center justify-center gap-2 font-semibold text-sm p-2 rounded-lg bg-primary-main-orange text-black cursor-pointer transition duration-200"
                     >
                         <IconPlus height="1.5em" class="shrink-0" />
@@ -529,6 +531,25 @@
 </div>
 
 <!-- for the more options -->
-{#if toggleOptions}
-
+{#if toggleFileUpload}
+    <div
+        class="fixed inset-0 h-screen flex items-center justify-center bg-black/10 backdrop-blur-xs px-5"
+    >
+        <div
+            in:fly={{ duration: 300, y: -30 }}
+            class="w-full max-w-md rounded-4xl h-[calc(100vh-10rem)] bg-primary-card-black border border-white/20 shadow-sm px-10 py-4"
+        >
+            <!-- for the modal headers -->
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-semibold capitalize">upload files</h1>
+                <button
+                    aria-label="close modal"
+                    title="Close Modal"
+                    class="flex items-center justify-center bg-black rounded-full p-3 cursor-pointer"
+                >
+                    <IconClose height="1.3em" class="shrink-0" />
+                </button>
+            </div>
+        </div>
+    </div>
 {/if}
