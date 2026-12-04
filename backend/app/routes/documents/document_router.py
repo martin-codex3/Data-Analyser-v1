@@ -108,3 +108,13 @@ async def upload_file(
     await session.commit()
     await session.refresh(new_document)
     return new_document
+
+
+# we will fetch all the documents based on the logged in user and tenant
+@document_router.get("/{user_id}", response_model=list[DocumentResponseSchema])
+async def get_all_documents(
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get all the documents"""
