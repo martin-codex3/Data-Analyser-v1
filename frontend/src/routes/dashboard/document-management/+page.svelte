@@ -3,12 +3,16 @@
     import IconFileCode from "@iconify-svelte/tabler/file-code";
     import IconClose from "@iconify-svelte/tabler/x";
 
-    import { type ColumnDef } from "@tanstack/svelte-table";
+    import { createTable, type ColumnDef } from "@tanstack/svelte-table";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
-    import type { features } from "#lib/components/tables/table_features.ts";
+    import { features } from "#lib/components/tables/table_features.ts";
     import DataTable from "#lib/components/tables/DataTable.svelte";
+    import type { PageProps } from "./$types";
+    import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
+
+    const { data }: PageProps = $props();
 
     interface Props {
         title: string;
@@ -16,6 +20,11 @@
         Icon?: any;
         onClick?: () => void;
     }
+
+    let isUploadingDocument: boolean = $state(false);
+
+    // opening the file uploading modal
+    let toggleFileUpload: boolean = $state(false);
 
     // for the sample data
     interface Document {
@@ -26,7 +35,7 @@
         uploaded_date: string;
     }
 
-    const columns: ColumnDef<typeof features, Document>[] = [
+    const columns: ColumnDef<typeof features, DocumentResponse>[] = [
         {
             accessorKey: "document_name",
             header: "Document name",
@@ -49,11 +58,6 @@
         },
     ];
 
-    let isUploadingDocument: boolean = $state(false);
-
-    // opening the file uploading modal
-    let toggleFileUpload: boolean = $state(false);
-
     const handleOpenFileUploadModal = () => {
         toggleFileUpload = true;
     };
@@ -61,11 +65,22 @@
     const handleCloseFileUploadModal = () => {
         toggleFileUpload = false;
     };
+
+    // the table instance here
+    const table = $derived(
+        createTable({
+            features,
+            columns,
+            get data() {
+                return data.documents;
+            },
+        }),
+    );
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
     <!-- for the preview card here -->
-    <DataTable {columns} />
+    <DataTable {table} />
 </div>
 
 <!-- for the more options -->

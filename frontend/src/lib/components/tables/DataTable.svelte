@@ -11,19 +11,8 @@
     import { createTable, FlexRender } from "@tanstack/svelte-table";
     import { features } from "./table_features";
 
-    const { columns } = $props();
+    const { table } = $props();
     let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
-
-    // the table instance here
-    const table = $derived(
-        createTable({
-            features,
-            columns,
-            get data() {
-                return this.data;
-            },
-        }),
-    );
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
