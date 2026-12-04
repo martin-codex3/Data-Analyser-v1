@@ -24,12 +24,12 @@ class Document(Base):
     document_version: Mapped[str] = mapped_column(String(255))
     document_status: Mapped[str] = mapped_column(String(100))
     document_description: Mapped[str] = mapped_column(String(255), index=True)
-    processed_by: Mapped[str] = mapped_column(String(100))
+    processed_by: Mapped[str] = mapped_column(String(100), nullable=True)
     processing_starts_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+        DateTime(timezone=True), default=None, nullable=True
     )
     processing_ends_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+        DateTime(timezone=True), default=None, nullable=True
     )
 
     content_type: Mapped[str] = mapped_column(String(255))
