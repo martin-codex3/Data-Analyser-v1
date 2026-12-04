@@ -6,7 +6,7 @@ from fastapi import UploadFile
 class DocumentValidator:
     def __init__(self, max_size: int = 10 * 1024 * 1024):
         self.max_size = max_size
-        self.allowed_extension = {".pdf", ".json", ".csv", ".excel", ".txt"}
+        self.allowed_extension = {".pdf", ".json", ".csv", ".xlsx", ".txt"}
 
     async def validate_file(self, file: UploadFile) -> dict:
         """This will validate the uploaded file before saving"""

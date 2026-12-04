@@ -25,16 +25,16 @@ class Document(Base):
     document_status: Mapped[str] = mapped_column(String(100))
     document_description: Mapped[str] = mapped_column(String(255), index=True)
     processed_by: Mapped[str] = mapped_column(String(100))
-    procesing_starts_at: Mapped[datetime] = mapped_column(
+    processing_starts_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
-    procesing_ends_at: Mapped[datetime] = mapped_column(
+    processing_ends_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
 
     content_type: Mapped[str] = mapped_column(String(255))
     document_path: Mapped[str] = mapped_column(String(255))
-    updloaded_date: Mapped[datetime] = mapped_column(
+    uploaded_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     updated_date: Mapped[datetime] = mapped_column(

@@ -1,7 +1,6 @@
 import uuid
 from typing import Annotated
 
-import magic
 from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
@@ -11,7 +10,10 @@ from app.config.database.app_database import app_session
 from app.models.documents.document_model import Document
 from app.models.tenant_users.tenant_user import TenantUsers
 from app.models.tenants.tenant_model import Tenant
-from app.schemas.documents.document_schema import CreateDocumentSchema
+from app.schemas.documents.document_schema import (
+    CreateDocumentSchema,
+    DocumentResponseSchema,
+)
 from app.services.tenant_service import CurrentUser
 from app.utils.document_processing import upload_single_document
 from app.utils.document_validator import DocumentValidator
@@ -20,7 +22,11 @@ document_router = APIRouter()
 document_validator = DocumentValidator(max_size=25 * 1024 * 1024)
 
 
-@document_router.post("/upload/{user_id}")
+@document_router.post(
+    "/upload/{user_id}",
+    status_code=status.HTTP_201_CREATED,
+    response_model=DocumentResponseSchema,
+)
 async def upload_file(
     user_id: uuid.UUID,
     current_user: CurrentUser,
@@ -59,7 +65,7 @@ async def upload_file(
 
     document = statement.scalars().first()
 
-    if document.document_name == file.filename:
+    if document:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Document already uploaded",
