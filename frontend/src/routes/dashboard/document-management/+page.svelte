@@ -36,6 +36,8 @@
         type ColumnDef,
     } from "@tanstack/svelte-table";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
+    import { enhance } from "$app/forms";
+    import { toast } from "svelte-sonner";
 
     interface Props {
         title: string;
@@ -356,6 +358,7 @@
 
     // for the page sizes
     let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
+    let isUploadingDocument: boolean = $state(false);
 
     // opening the file uploading modal
     let toggleFileUpload: boolean = $state(false);
@@ -537,7 +540,8 @@
     >
         <div
             in:fly={{ duration: 300, y: -30 }}
-            class="w-full max-w-md rounded-4xl h-[calc(100vh-10rem)] bg-primary-card-black border border-white/20 shadow-sm px-10 py-4"
+            out:fly={{ duration: 300, y: 30 }}
+            class="w-full max-w-md rounded-4xl h-[calc(100vh-10rem)] bg-primary-card-black border border-white/20 shadow-sm px-5 py-4"
         >
             <!-- for the modal headers -->
             <div class="flex items-center justify-between">
@@ -545,10 +549,40 @@
                 <button
                     aria-label="close modal"
                     title="Close Modal"
+                    onclick={handleCloseFileUploadModal}
                     class="flex items-center justify-center bg-black rounded-full p-3 cursor-pointer"
                 >
                     <IconClose height="1.3em" class="shrink-0" />
                 </button>
+            </div>
+
+            <!-- for the contents  -->
+            <div class="grid grid-cols-2 gap-5">
+                <div
+                    class="bg-primary-main-black rounded-3xl py-5 space-y-3 flex flex-col items-center justify-center"
+                >
+                    <IconFileCode height="2em" class="shrink-0" />
+                    <h1 class="text-lg">PDF files</h1>
+                </div>
+            </div>
+
+            <div>
+                <form
+                    action="?/updloadDocument"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    use:enhance={() => {
+                        isUploadingDocument = true;
+                        return async ({ result, update }) => {
+                            await update();
+                            isUploadingDocument = false;
+
+                            if (result.type === "failure") {
+                                toast.error;
+                            }
+                        };
+                    }}
+                ></form>
             </div>
         </div>
     </div>
