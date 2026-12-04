@@ -37,6 +37,3 @@ class TenantUsers(Base):
     users: Mapped["ApplicationUser"] = relationship(
         back_populates="tenants", lazy="selectin"
     )
-    documents: Mapped[list[Document]] = relationship(
-        back_populates="tenant_user", lazy="selectin"
-    )

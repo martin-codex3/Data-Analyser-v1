@@ -23,7 +23,7 @@ async def upload_file(
     user_id: uuid.UUID,
     current_user: CurrentUser,
     file: UploadFile,
-    document_data: Annotated[CreateDocumentSchema, Form()],
+    document_description: Annotated[str, Form()],
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This route will be used to upload single file"""
@@ -64,6 +64,8 @@ async def upload_file(
     finally:
         await file.close()
 
+    document_data = CreateDocumentSchema(document_description=document_description)
+
     new_document = Document(
         document_name=file.filename,
         document_size=str(file.size),
@@ -74,7 +76,7 @@ async def upload_file(
         document_path=new_file,
         content_type=file.content_type,
         document_type=file.content_type,
-        tenant_user_id=str(tenant_user.id),
+        tenant_user_id=tenant_user.id,
     )
 
     session.add(new_document)

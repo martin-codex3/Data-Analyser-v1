@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
+    from app.models.documents.document_model import Document
     from app.models.tenant_users.tenant_user import TenantUsers
 
 
@@ -53,3 +54,5 @@ class Tenant(Base):
     users: Mapped[list["TenantUsers"]] = relationship(
         back_populates="tenants", lazy="selectin"
     )
+    # for the documents here
+    documents: Mapped[list[Document]] = relationship(back_populates="tenant")

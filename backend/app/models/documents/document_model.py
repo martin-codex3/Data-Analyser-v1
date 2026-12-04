@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
-    from app.models.tenant_users.tenant_user import TenantUsers
+    from app.models.tenants.tenant_model import Tenant
 
 
 class Document(Base):
@@ -40,11 +40,8 @@ class Document(Base):
     updated_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
-
-    tenant_user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenant_users.id"))
-    tenant_user: Mapped["TenantUsers"] = relationship(
-        back_populates="documents", lazy="selectin"
-    )
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    tenant: Mapped[Tenant] = relationship(back_populates="douments")
 
     # for the default document file
     @property
