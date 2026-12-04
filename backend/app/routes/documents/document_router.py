@@ -118,3 +118,29 @@ async def get_all_documents(
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will get all the documents"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Unauthorized to upload files",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    statement = await session.execute(
+        select(Tenant)
+        .join(TenantUsers, Tenant.id == TenantUsers.tenant_id)
+        .where(TenantUsers.application_user_id == user_id)
+    )
+
+    tenant = statement.scalars().first()
+
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Failed to get the tenant"
+        )
+
+    # we will fetch all the documents
+    statement = await session.execute(select(Document).where(Document.tenant == tenant))
+
+    documents = statement.scalars().all()
+
+    return documents

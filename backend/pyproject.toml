@@ -10,6 +10,7 @@ dependencies = [
     "asyncpg>=0.32.0",
     "fastapi-canon>=0.28.0",
     "fastapi[standard]>=0.149.0",
+    "humanize>=4.17.0",
     "phonenumbers>=9.0.41",
     "pillow>=13.0.0",
     "pwdlib[argon2]>=0.3.1",
