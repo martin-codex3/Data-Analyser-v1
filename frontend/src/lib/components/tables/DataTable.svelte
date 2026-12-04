@@ -19,7 +19,9 @@
         createTable({
             features,
             columns,
-            globalFilterFn: "includesString",
+            get data() {
+                return this.data;
+            },
         }),
     );
 </script>

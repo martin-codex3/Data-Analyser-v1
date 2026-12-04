@@ -49,11 +49,6 @@
         },
     ];
 
-    // for toggling the main options here
-    let toggleRow: boolean = $state(false);
-
-    // for the page sizes
-    let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
     let isUploadingDocument: boolean = $state(false);
 
     // opening the file uploading modal
