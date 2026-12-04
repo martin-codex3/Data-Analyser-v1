@@ -9,6 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from app.config.database.app_database import app_session
 from app.models.documents.document_model import Document
 from app.models.tenant_users.tenant_user import TenantUsers
+from app.models.tenants.tenant_model import Tenant
 from app.schemas.documents.document_schema import CreateDocumentSchema
 from app.services.tenant_service import CurrentUser
 from app.utils.document_processing import upload_single_document
@@ -35,6 +36,20 @@ async def upload_file(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will get the tenant based on the logged in user
+    statement = await session.execute(
+        select(Tenant)
+        .join(TenantUsers, Tenant.id == TenantUsers.tenant_id)
+        .where(TenantUsers.application_user_id == user_id)
+    )
+
+    tenant = statement.scalars().first()
+
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Failed to get the tenant"
+        )
+
     # we will first check the document validations
     validations = await document_validator.validate_file(file=file)
 
@@ -42,19 +57,6 @@ async def upload_file(
         raise HTTPException(
             status_code=400,
             detail=" ".join(validations["errors"]),
-        )
-
-    # we will attempt to get the tenant user id based on the logged in user
-    statement = await session.execute(
-        select(TenantUsers).where(TenantUsers.application_user_id == current_user.id)
-    )
-
-    tenant_user = statement.scalars().first()
-
-    if tenant_user is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Tenant user not found",
         )
 
     # we will create the directory is it does not exists
@@ -76,7 +78,7 @@ async def upload_file(
         document_path=new_file,
         content_type=file.content_type,
         document_type=file.content_type,
-        tenant_user_id=tenant_user.id,
+        tenant=tenant,
     )
 
     session.add(new_document)
