@@ -36,6 +36,16 @@ async def upload_file(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will check if the document already exists here
+    statement = await session.execute(select(Document))
+
+    document = statement.scalars().first()
+
+    if document:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Document already exists"
+        )
+
     # we will get the tenant based on the logged in user
     statement = await session.execute(
         select(Tenant)
