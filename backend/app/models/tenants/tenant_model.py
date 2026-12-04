@@ -55,4 +55,4 @@ class Tenant(Base):
         back_populates="tenants", lazy="selectin"
     )
     # for the documents here
-    documents: Mapped[list[Document]] = relationship(back_populates="tenant")
+    documents: Mapped[list["Document"]] = relationship(back_populates="tenant")

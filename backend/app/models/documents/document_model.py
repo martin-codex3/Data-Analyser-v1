@@ -41,7 +41,7 @@ class Document(Base):
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
-    tenant: Mapped[Tenant] = relationship(back_populates="douments")
+    tenant: Mapped["Tenant"] = relationship(back_populates="documents")
 
     # for the default document file
     @property
