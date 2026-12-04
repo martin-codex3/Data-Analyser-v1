@@ -1,6 +1,7 @@
 import uuid
 from typing import Annotated
 
+import magic
 from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
@@ -36,17 +37,6 @@ async def upload_file(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # we will check if the document already exists here
-    statement = await session.execute(select(Document))
-
-    document = statement.scalars().first()
-
-    if document:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="Document already exists"
-        )
-
-    # we will get the tenant based on the logged in user
     statement = await session.execute(
         select(Tenant)
         .join(TenantUsers, Tenant.id == TenantUsers.tenant_id)
@@ -59,6 +49,23 @@ async def upload_file(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Failed to get the tenant"
         )
+
+    # we will check if the document already exists here
+    statement = await session.execute(
+        select(Document).where(
+            Document.document_name == file.filename, Document.tenant_id == tenant.id
+        )
+    )
+
+    document = statement.scalars().first()
+
+    if document.document_name == file.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Document already uploaded",
+        )
+
+    # we will get the tenant based on the logged in user
 
     # we will first check the document validations
     validations = await document_validator.validate_file(file=file)
