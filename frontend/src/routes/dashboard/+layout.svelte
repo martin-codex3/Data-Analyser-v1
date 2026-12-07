@@ -222,8 +222,6 @@
 {:else}
     <nav class="fixed h-screen w-20 flex items-center justify-center">
         <div
-            in:fly={{ y: 130, duration: 30 }}
-            out:fly={{ y: 20, x: 30, duration: 200 }}
             class="border border-gray-200/10 rounded-xl px-4 bg-primary-slight-black h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
         >
             <!-- for the logo -->
@@ -235,7 +233,7 @@
                     class="flex items-center justify-center cursor-pointer bg-black rounded-full p-3"
                 >
                     <IconLayoutSidebarRightCollapse
-                        height="2em"
+                        height="1.5em"
                         class="shrink-0"
                     />
                 </button>

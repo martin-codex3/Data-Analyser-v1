@@ -11,6 +11,7 @@
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { PageProps } from "./$types";
     import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
+    import { format } from "date-fns";
 
     const { data }: PageProps = $props();
 
@@ -39,6 +40,9 @@
         {
             accessorKey: "document_name",
             header: "Document name",
+            cell: ({ cell, row }) => {
+                return `${row.original.document_name.slice(0, 15)}...`;
+            },
         },
         {
             accessorKey: "document_type",
@@ -49,12 +53,15 @@
             header: "Document size",
         },
         {
-            accessorKey: "uploaded_by",
-            header: "Uploaded by",
+            accessorKey: "processed_by",
+            header: "Processed by",
         },
         {
             accessorKey: "uploaded_date",
             header: "Uploaded date",
+            cell: ({ row }) => {
+                return `${format(row.original.uploaded_date, "MM-dd-yyyy")}`;
+            },
         },
     ];
 
@@ -67,15 +74,22 @@
     };
 
     // the table instance here
-    const table = $derived(
-        createTable({
-            features,
-            columns,
-            get data() {
-                return data.documents;
-            },
-        }),
-    );
+    const table = createTable({
+        get features() {
+            return features;
+        },
+        get columns() {
+            return columns;
+        },
+        enableMultiRowSelection: false,
+        get data() {
+            return data.documents;
+        },
+    });
+
+    $effect(() => {
+        console.log(table.getToggleAllRowsSelectedHandler());
+    });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">

@@ -11,6 +11,6 @@ export interface DocumentResponse {
     processing_ends_at: string | undefined
     content_type: string
     document_path: string
-    uploaded_date: string | undefined
-    updated_date: string | undefined
+    uploaded_date: string
+    updated_date: string
 }
