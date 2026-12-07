@@ -5,47 +5,23 @@
     import ReloadIcon from "@iconify-svelte/tabler/reload";
     import ChevronLeftIcon from "@iconify-svelte/tabler/chevron-left";
     import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
-    import IconPlus from "@iconify-svelte/tabler/plus";
+
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import { FlexRender } from "@tanstack/svelte-table";
 
-    const { table } = $props();
+    const { table, children } = $props();
     let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
 </script>
 
 <div
     class={[
-        "relative bg-primary-main-white rounded-4xl h-[calc(100vh-2rem)]",
+        "relative bg-primary-main-white rounded-4xl h-[calc(100vh-1rem)]",
         toggleNavigation.toggle ? "w-full" : "w-full",
     ]}
 >
     <div class="h-full flex flex-col items-stretch justify-between">
         <!-- for the table header here -->
-        <div class="flex items-center px-5 py-5 justify-between">
-            <div class="hidden md:block">
-                <input
-                    type="search"
-                    value={table.atoms.globalFilter.get() ?? ""}
-                    oninput={(e) =>
-                        table.setGlobalFilter(
-                            (e.target as HTMLInputElement).value,
-                        )}
-                    placeholder="Search all columns"
-                    class="w-full border outline-none px-3 py-2 bg-transparent rounded-full border-gray-400 ring-0"
-                />
-            </div>
-
-            <div class="flex items-center gap-3">
-                <button
-                    aria-label="refresh data"
-                    title="New File"
-                    class="flex items-center justify-center gap-2 font-semibold text-sm py-2 px-3 rounded-full bg-primary-main-blue text-white cursor-pointer transition duration-200"
-                >
-                    <IconPlus height="1.5em" class="shrink-0" />
-                    <span class="first-letter:capitalize">new file</span>
-                </button>
-            </div>
-        </div>
+        {@render children()}
 
         <div class="h-full overflow-auto scrollbar-none">
             <table class="w-full table-auto border-collapse">
@@ -55,7 +31,7 @@
                             {#each headerGroup.headers as header}
                                 <th
                                     onclick={header.column.getToggleSortingHandler()}
-                                    class="text-start p-4 font-normal border-b border-b-primary-main-gray cursor-pointer hover:bg-gray-50"
+                                    class="text-start p-3 font-normal border-b border-b-primary-main-gray cursor-pointer hover:bg-gray-50"
                                 >
                                     <div class="flex items-center gap-2">
                                         {#if !header.isPlaceholder}
@@ -91,7 +67,7 @@
                             class="relative odd:bg-gray-100 text-start border-b border-primary-main-gray"
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
-                                <td class="font-normal p-4 py-5">
+                                <td class="font-normal p-3 py-3">
                                     <FlexRender {cell} />
                                 </td>
                             {/each}

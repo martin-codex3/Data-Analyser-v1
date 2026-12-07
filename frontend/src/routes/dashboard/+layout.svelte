@@ -1,17 +1,15 @@
 <script lang="ts">
-    import LayoutDashboardIcon from "@iconify-svelte/tabler/layout-dashboard";
-    import FolderKanbanIcon from "@iconify-svelte/tabler/folder";
+    import LayoutDashboardIcon from "@iconify-svelte/tabler/dashboard";
+    import FolderKanbanIcon from "@iconify-svelte/tabler/file";
     import FolderIcon from "@iconify-svelte/tabler/folder";
     import DatabaseIcon from "@iconify-svelte/tabler/database";
     import ChartBarIcon from "@iconify-svelte/tabler/chart-bar";
-    import RobotIcon from "@iconify-svelte/tabler/robot";
     import FileReportIcon from "@iconify-svelte/tabler/file-report";
     import UsersIcon from "@iconify-svelte/tabler/users";
     import MessageCircleIcon from "@iconify-svelte/tabler/message-circle";
-    import CpuIcon from "@iconify-svelte/tabler/cpu";
+
     import SettingsIcon from "@iconify-svelte/tabler/settings";
-    import ShieldCheckIcon from "@iconify-svelte/tabler/shield-check";
-    import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
+    import IconBin from "@iconify-svelte/tabler/trash";
 
     import type { LayoutProps } from "./$types";
     import { page } from "$app/state";
@@ -20,6 +18,7 @@
     import IconLayoutSidebarRightCollapse from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
     import { PUBLIC_API_ENDPOINT } from "$app/env/public";
     import { fly } from "svelte/transition";
+    import { goto } from "$app/navigation";
 
     let { children, data }: LayoutProps = $props();
 
@@ -45,11 +44,7 @@
             label: "Projects & folders",
             icon: FolderIcon,
         },
-        {
-            to: "/dashboard/datasets",
-            label: "Datasets",
-            icon: DatabaseIcon,
-        },
+
         {
             to: "/dashboard/analyses",
             label: "Analyses",
@@ -78,9 +73,9 @@
             icon: SettingsIcon,
         },
         {
-            to: "/dashboard/security",
-            label: "Security & audit logs",
-            icon: ShieldCheckIcon,
+            to: "/dashboard/bin",
+            label: "Bin",
+            icon: IconBin,
         },
     ]);
 
@@ -146,14 +141,14 @@
                 aria-label="toggle navigation"
                 title="Close"
                 onclick={handleToggleNavigation}
-                class="flex items-center justify-center p-2 cursor-pointer bg-primary-slight-black rounded-full"
+                class="flex items-center justify-center p-2 cursor-pointer bg-primary-main-gray rounded-full"
             >
                 <ClosePanelIcon height="1.3em" class="shrink-0" />
             </button>
         </div>
 
         <!-- for the app links -->
-        <div class="h-full overflow-auto scrollbar-thin px-3">
+        <div class="h-full overflow-auto scrollbar-thin px-2">
             <ul class="space-y-3">
                 {#each mainLinks as link}
                     <li class="w-full">
@@ -174,11 +169,44 @@
                 {/each}
             </ul>
         </div>
+
+        <!-- for the profile card -->
+        <div class="bg-primary-blue-accent px-3 rounded-4xl py-3">
+            <div class="space-y-6">
+                <div class="flex items-center gap-2">
+                    <img
+                        src={`${PUBLIC_API_ENDPOINT}${data.user.profile_image_url}`}
+                        alt="Profile"
+                        class="h-12 w-12 border-none rounded-full shrink-0"
+                    />
+
+                    <div>
+                        <h1 class="font-semibold first-letter:capitalize">
+                            {data.user.first_name}
+                        </h1>
+                        <p class="text-sm">{data.user.email}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <button
+                        aria-label="go profile page"
+                        title="Profile"
+                        onclick={() => goto("/dashboard/account-profile")}
+                        class="flex items-center justify-center w-full cursor-pointer bg-primary-main-blue text-white rounded-full py-1"
+                    >
+                        <span class="first-letter:capitalize">
+                            check full profile
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </nav>
 {:else}
-    <nav class="fixed h-screen w-20 flex items-center justify-center">
+    <nav class="fixed h-screen w-20 flex items-center justify-center ms-3">
         <div
-            class="border border-gray-200/10 rounded-xl px-4 bg-primary-slight-black h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
+            class="border border-primary-main-gray rounded-full px-4 bg-primary-main-white h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
         >
             <!-- for the logo -->
             <div class="">
@@ -186,7 +214,7 @@
                     aria-label="close panel"
                     title="Close Panel"
                     onclick={handleToggleNavigation}
-                    class="flex items-center justify-center cursor-pointer bg-black rounded-full p-3"
+                    class="flex items-center justify-center cursor-pointer bg-primary-blue-accent text-primary-deep-blue rounded-full p-3"
                 >
                     <IconLayoutSidebarRightCollapse
                         height="1.5em"
@@ -204,9 +232,9 @@
                                 href={link.to}
                                 title={link.label}
                                 class={[
-                                    "flex items-center justify-center hover:bg-black p-3 rounded-full transition duration-200",
+                                    "flex items-center justify-center hover:bg-primary-main-gray p-3 rounded-full transition duration-200",
                                     page.url.pathname.startsWith(link.to)
-                                        ? "bg-black"
+                                        ? "bg-primary-blue-accent text-primary-deep-blue"
                                         : "",
                                 ]}
                             >
@@ -231,7 +259,7 @@
     </nav>
 {/if}
 
-<main class={[toggleNavigation.toggle ? "ms-90 px-5" : "ms-20 px-5"]}>
+<main class={[toggleNavigation.toggle ? "ms-90 px-3" : "ms-23 px-3"]}>
     <section>
         {@render children()}
     </section>

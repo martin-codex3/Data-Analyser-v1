@@ -140,7 +140,7 @@
 
 <div class="relative h-screen flex items-center justify-center overflow-hidden">
     <div
-        class="bg-primary-slight-black w-full max-w-4xl px-5 py-5 rounded-4xl h-[calc(100vh-2rem)]"
+        class="bg-primary-main-white w-full max-w-4xl px-5 py-5 rounded-4xl h-[calc(100vh-2rem)]"
     >
         <div class="h-full overflow-auto scrollbar-thin space-y-10 px-5">
             <!-- for the main header -->
@@ -175,8 +175,8 @@
                 <div class="">
                     <button
                         aria-label="open options"
-                        onclick={handleOpenMoreOptions}
-                        class="flex items-center justify-center cursor-pointer p-3 rounded-full bg-black hover:ring-1 transition duration-200"
+                        title="More Options"
+                        class="flex items-center justify-center cursor-pointer p-3 rounded-full bg-primary-main-gray hover:ring-1 transition duration-200"
                     >
                         <SelectorIcon height="1.5em" class="shrink-0" />
                     </button>
