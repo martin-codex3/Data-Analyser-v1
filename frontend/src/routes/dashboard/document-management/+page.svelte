@@ -94,6 +94,15 @@
 
     $effect(() => {
         if (form?.message) {
+            errorText = form?.message;
+        }
+
+        if (form?.problem?.detail) {
+            errorText = form?.problem?.detail;
+        }
+
+        if (form?.problem?.title) {
+            errorText = form?.problem?.title;
         }
     });
 </script>
@@ -196,11 +205,11 @@
                             isUploadingDocument = false;
 
                             if (result.type === "failure") {
-                                toast.error("Error");
+                                toast.error(errorText);
                             }
 
                             if (result.type === "error") {
-                                toast.error("Error");
+                                toast.error(errorText);
                             }
 
                             if (result.type === "success") {
@@ -213,7 +222,7 @@
                         <div>
                             <TextAreaInput
                                 label="Description"
-                                name="description"
+                                name="document_description"
                                 id="Description"
                                 placeholder="Enter file description..."
                                 value=""
@@ -222,12 +231,19 @@
                         </div>
 
                         <div class="flex items-center gap-3">
-                            <input
-                                type="file"
-                                name="file"
-                                accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"
-                                class="outline-none ring-0 border border-gray-200 w-full px-2 py-2 rounded-full"
-                            />
+                            <div>
+                                <input
+                                    type="file"
+                                    name="file"
+                                    accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"
+                                    class={[
+                                        "outline-none ring-0 border border-gray-200 w-full px-2 py-2 rounded-full",
+                                        form?.message
+                                            ? "border-red-600 bg-red-50"
+                                            : "",
+                                    ]}
+                                />
+                            </div>
 
                             <button
                                 aria-label="upload files"

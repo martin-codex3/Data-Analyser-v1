@@ -2,6 +2,7 @@ import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_API_ENDPOINT } from "$app/env/public";
 import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
+import type { ValidationErrors } from "#lib/types/validations/validation_errors.ts";
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
     const user = locals.user;
@@ -43,11 +44,33 @@ export const actions: Actions = {
 
         const data = await request.formData();
 
-        const description = data.get("description")?.toString().trim() ?? "";
+        const document_description = data.get("document_description")?.toString().trim() ?? "";
         const file = data.get("file");
 
         if (!(file instanceof File) || file.size === 0) {
             return fail(422, { message: "Select a file first" });
         }
+
+        const fileData = new FormData();
+
+        fileData.append("file", file, file.name);
+        fileData.append("document_description", document_description)
+
+
+        const response = await fetch(`${PUBLIC_API_ENDPOINT}/documents/upload/${user.id}`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${access_token}`
+            },
+            body: fileData
+        });
+
+        if (!response.ok) {
+            const problem: ValidationErrors = await response.json();
+            console.log(fileData);
+            return fail(response.status, { problem });
+        }
+
+        return { success: true }
     }
 }
