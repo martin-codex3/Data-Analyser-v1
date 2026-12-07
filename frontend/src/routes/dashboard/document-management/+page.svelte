@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { fly, slide } from "svelte/transition";
+    import { fade, fly, slide } from "svelte/transition";
     import IconFileCode from "@iconify-svelte/tabler/file-code";
     import IconClose from "@iconify-svelte/tabler/x";
 
@@ -110,6 +110,7 @@
                 <button
                     aria-label="refresh data"
                     title="New File"
+                    onclick={handleOpenFileUploadModal}
                     class="flex items-center justify-center gap-2 font-semibold text-sm py-3 px-3 rounded-full bg-primary-main-blue text-white cursor-pointer transition duration-200"
                 >
                     <IconPlus height="1.5em" class="shrink-0" />
@@ -123,12 +124,13 @@
 <!-- for the more options -->
 {#if toggleFileUpload}
     <div
+        in:fade={{ duration: 300 }}
         class="fixed inset-0 h-screen flex items-center justify-center bg-black/10 backdrop-blur-xs px-5"
     >
         <div
-            in:fly={{ duration: 300, y: -30 }}
-            out:fly={{ duration: 300, y: 30 }}
-            class="w-full max-w-md rounded-4xl h-[calc(100vh-10rem)] bg-primary-card-black border border-white/20 shadow-sm px-5 py-4"
+            in:fly={{ duration: 300, y: -100 }}
+            out:fly={{ duration: 300, y: -100 }}
+            class="w-full max-w-sm rounded-4xl bg-primary-main-white px-5 py-4"
         >
             <!-- for the modal headers -->
             <div class="flex items-center justify-between">
@@ -137,20 +139,40 @@
                     aria-label="close modal"
                     title="Close Modal"
                     onclick={handleCloseFileUploadModal}
-                    class="flex items-center justify-center bg-black rounded-full p-3 cursor-pointer"
+                    class="flex items-center justify-center hover:bg-primary-main-gray rounded-full p-2 transition duration-200 cursor-pointer"
                 >
                     <IconClose height="1.3em" class="shrink-0" />
                 </button>
             </div>
 
-            <!-- for the contents  -->
-            <div class="grid grid-cols-2 gap-5">
-                <div
-                    class="bg-primary-main-black rounded-3xl py-5 space-y-3 flex flex-col items-center justify-center"
-                >
-                    <IconFileCode height="2em" class="shrink-0" />
-                    <h1 class="text-lg">PDF files</h1>
-                </div>
+            <div class="space-y-2">
+                <h1 class="text-base font-semibold">
+                    The following are the accepted formats for uploading:
+                </h1>
+                <ul class="flex flex-wrap gap-2 text-sm">
+                    <li
+                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
+                    >
+                        PDF <span class="text-xs text-gray-500">(.pdf)</span>
+                    </li>
+                    <li
+                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
+                    >
+                        Excel <span class="text-xs text-gray-500">
+                            (.xlsx, .xls)
+                        </span>
+                    </li>
+                    <li
+                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
+                    >
+                        CSV <span class="text-xs text-gray-500">(.csv)</span>
+                    </li>
+                    <li
+                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
+                    >
+                        JSON <span class="text-xs text-gray-500">(.json)</span>
+                    </li>
+                </ul>
             </div>
 
             <div>
@@ -169,7 +191,15 @@
                             }
                         };
                     }}
-                ></form>
+                >
+                    <div>
+                        <input
+                            type="file"
+                            accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"
+                            class="outline-none ring-0 border border-gray-200 w-full px-2 py-2 rounded-full"
+                        />
+                    </div>
+                </form>
             </div>
         </div>
     </div>

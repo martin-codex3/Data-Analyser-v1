@@ -17,7 +17,7 @@
     import ClosePanelIcon from "@iconify-svelte/tabler/menu-2";
     import IconLayoutSidebarRightCollapse from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
     import { PUBLIC_API_ENDPOINT } from "$app/env/public";
-    import { fly } from "svelte/transition";
+    import { fly, slide } from "svelte/transition";
     import { goto } from "$app/navigation";
 
     let { children, data }: LayoutProps = $props();
