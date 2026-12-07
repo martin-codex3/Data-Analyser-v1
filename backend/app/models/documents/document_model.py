@@ -32,7 +32,6 @@ class Document(Base):
         DateTime(timezone=True), default=None, nullable=True
     )
 
-    content_type: Mapped[str] = mapped_column(String(255))
     document_path: Mapped[str] = mapped_column(String(255))
     uploaded_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)

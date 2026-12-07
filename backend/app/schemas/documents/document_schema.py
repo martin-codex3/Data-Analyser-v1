@@ -22,7 +22,6 @@ class DocumentResponseSchema(BaseModel):
     processed_by: str
     processing_starts_at: datetime | None
     processing_ends_at: datetime | None
-    content_type: str
     document_path: str
-    uploaded_date: datetime | None
-    updated_date: datetime | None
+    uploaded_date: datetime
+    updated_date: datetime
