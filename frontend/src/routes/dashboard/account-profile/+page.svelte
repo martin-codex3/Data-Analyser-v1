@@ -151,9 +151,9 @@
 
 <div class="relative h-screen flex items-center justify-center overflow-hidden">
     <div
-        class="bg-primary-main-white w-full max-w-4xl px-5 py-5 rounded-4xl h-[calc(100vh-2rem)]"
+        class="bg-primary-main-white w-full max-w-4xl px-5 rounded-4xl h-[calc(100vh-2rem)]"
     >
-        <div class="h-full overflow-auto scrollbar-thin space-y-10 px-5">
+        <div class="h-full overflow-auto scrollbar-thin space-y-10 px-5 py-5">
             <!-- for the main header -->
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-5">

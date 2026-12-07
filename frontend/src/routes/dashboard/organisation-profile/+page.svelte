@@ -26,6 +26,7 @@
     import CalendarEventIcon from "@iconify-svelte/tabler/calendar-event";
     import TrashIcon from "@iconify-svelte/tabler/trash";
     import UpdateTenantProfile from "#lib/components/modals/tenants/UpdateTenantProfile.svelte";
+    import { formatISO, formatISO9075 } from "date-fns";
 
     const { data, form }: PageProps = $props();
 
@@ -168,14 +169,20 @@
         {
             title: "Created at",
             description: "Timestamp when the tenant was created",
-            value: data.tenant.created_at ?? "Unset",
+            value:
+                formatISO9075(data.tenant.created_at, {
+                    representation: "date",
+                }) ?? "Unset",
             name: "created_at",
             Icon: CalendarPlusIcon,
         },
         {
             title: "Updated at",
             description: "Timestamp of the last update",
-            value: data.tenant.updated_at ?? "Unset",
+            value:
+                formatISO9075(data.tenant.updated_at, {
+                    representation: "date",
+                }) ?? "Unset",
             name: "updated_at",
             Icon: CalendarEventIcon,
         },

@@ -8,6 +8,7 @@
     import type { FormResponse } from "#lib/types/forms/form_response.ts";
     import SelectInput from "#lib/components/inputs/SelectInput.svelte";
     import { getCountryDataList } from "countries-list";
+    import { fade, fly } from "svelte/transition";
 
     interface Props {
         name: string;
@@ -87,9 +88,9 @@
                     >
                         <option value="">Select option</option>
                         {#each getCountryDataList() as countries}
-                            <option value={countries.iso3}
-                                >{countries.name}</option
-                            >
+                            <option value={countries.iso3}>
+                                {countries.name}
+                            </option>
                         {/each}
                     </SelectInput>
                 {:else}
@@ -113,10 +114,14 @@
 {/snippet}
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed inset-0 z-100 backdrop-blur-sm bg-black/20 flex items-center justify-center"
 >
     <div
-        class="w-full max-w-md rounded-4xl px-5 py-5 space-y-7 bg-primary-slight-black border border-orange-50/10 motion-preset-slide-down-sm"
+        in:fly={{ y: -100, duration: 300 }}
+        out:fly={{ y: -100, duration: 300 }}
+        class="w-full max-w-sm rounded-4xl px-5 py-5 space-y-7 bg-primary-main-white"
     >
         <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -127,7 +132,7 @@
                 <button
                     aria-label="button to close modal"
                     onclick={closeModal}
-                    class="flex items-center justfiy-center cursor-pointer hover:bg-black rounded-full transition duration-300 p-2"
+                    class="flex items-center justfiy-center cursor-pointer hover:bg-primary-main-gray rounded-full transition duration-300 p-2"
                 >
                     <CancelIcon height="1.3em" class="shrink-0" />
                 </button>
