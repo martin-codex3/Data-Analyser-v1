@@ -7,6 +7,7 @@
     import CloseIcon from "@iconify-svelte/tabler/x";
     import { toast } from "svelte-sonner";
     import LoadingIcon from "@iconify-svelte/svg-spinners/180-ring";
+    import { fade, fly } from "svelte/transition";
 
     interface Props {
         user: User;
@@ -38,11 +39,14 @@
 </script>
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed bg-black/10 backdrop-blur-sm inset-0 z-100 flex items-center justify-center"
 >
     <div
-        class="bg-primary-slight-black w-full max-w-md rounded-4xl border border-primary-main-orange/10 motion-preset-slide-down-sm
-        motion-duration-200"
+        in:fly={{ y: -100, duration: 300 }}
+        out:fly={{ y: -100, duration: 300 }}
+        class="bg-primary-main-white w-full max-w-sm rounded-4xl"
     >
         <div class="relative">
             <img
@@ -56,7 +60,7 @@
                     aria-label="close button"
                     title="Close"
                     onclick={handleCloseModal}
-                    class="flex items-center justify-center p-2 border cursor-pointer rounded-full bg-black/10 backdrop-blur-sm"
+                    class="flex items-center justify-center p-2 bg-primary-blue-accent text-primary-deep-blue cursor-pointer rounded-full backdrop-blur-sm"
                 >
                     <CloseIcon height="1.5em" class="shrink-0" />
                 </button>
@@ -103,17 +107,16 @@
                                 accept="images/*"
                                 name="file"
                                 class={[
-                                    "w-full rounded-full border border-gray-100 px-4 py-3",
+                                    "w-full rounded-full border border-gray-400 px-4 py-3",
                                     form?.message
                                         ? "border-red-600 text-red-600"
                                         : "",
                                 ]}
                             />
                             {#if fieldErrors("#/profile_image")?.detail}
-                                <span
-                                    >{fieldErrors("#/profile_image")
-                                        ?.detail}</span
-                                >
+                                <span>
+                                    {fieldErrors("#/profile_image")?.detail}
+                                </span>
                             {/if}
                         </div>
 
@@ -121,7 +124,7 @@
                             <button
                                 aria-label="upload profile picture"
                                 title="Save Profile Picture"
-                                class="flex items-center justify-center p-3 rounded-full bg-primary-main-orange text-orange-950 cursor-pointer"
+                                class="flex items-center justify-center p-3 rounded-full bg-primary-main-blue text-primary-main-white cursor-pointer"
                             >
                                 {#if isUpdatingProfile}
                                     <LoadingIcon

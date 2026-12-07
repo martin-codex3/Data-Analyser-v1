@@ -6,6 +6,7 @@
     import { toast } from "svelte-sonner";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
     import type { FormResponse } from "#lib/types/forms/form_response.ts";
+    import { fade, fly, slide } from "svelte/transition";
 
     interface Props {
         name: string;
@@ -96,9 +97,13 @@
 {/snippet}
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed inset-0 z-100 backdrop-blur-sm bg-black/20 flex items-center justify-center"
 >
     <div
+        in:fly={{ y: -100, duration: 300 }}
+        out:fly={{ y: -100, duration: 300 }}
         class="w-full max-w-sm rounded-4xl px-5 py-5 space-y-7 bg-primary-main-white"
     >
         <div class="space-y-4">

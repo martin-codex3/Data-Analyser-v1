@@ -8,7 +8,7 @@
     import CalendarIcon from "@iconify-svelte/tabler/calendar";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
     import ProfileCard from "#lib/components/cards/ProfileCard.svelte";
-    import { format } from "date-fns";
+    import { format, formatISO9075 } from "date-fns";
     import UpdateProfile from "#lib/components/modals/profiles/UpdateProfile.svelte";
     import SelectorIcon from "@iconify-svelte/tabler/selector";
     import PictureIcon from "@iconify-svelte/tabler/photo";
@@ -27,7 +27,9 @@
     }
 
     const formattedDate = $derived(() => {
-        return format(data.user.account_created_at, "MM-dd-yyyy");
+        return formatISO9075(data.user.account_created_at, {
+            format: "extended",
+        });
     });
 
     const profileData: Props[] = $derived([
