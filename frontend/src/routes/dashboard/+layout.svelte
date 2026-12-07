@@ -55,11 +55,7 @@
             label: "Analyses",
             icon: ChartBarIcon,
         },
-        {
-            to: "/dashboard/assistance",
-            label: "AI assistance",
-            icon: RobotIcon,
-        },
+
         {
             to: "/dashboard/reports",
             label: "Reports",
@@ -75,11 +71,7 @@
             label: "Comments and activity",
             icon: MessageCircleIcon,
         },
-        {
-            to: "/dashboard/processing-jobs",
-            label: "Processing jobs",
-            icon: CpuIcon,
-        },
+
         {
             to: "/dashboard/workspace-settings",
             label: "Workspace settings",
@@ -145,9 +137,9 @@
 
 {#if toggleNavigation.toggle}
     <nav
-        class="fixed h-[calc(100vh)] w-90 overflow-hidden border-r border-r-gray-100/30 flex flex-col items-stretch space-y-5 py-3 px-3"
+        class="fixed h-[calc(100vh)] bg-primary-main-white w-90 overflow-hidden flex flex-col items-stretch space-y-5 py-3 px-3"
     >
-        <div class="main__app__logo px-5 flex items-center justify-between">
+        <div class="main__app__logo px-3 flex items-center justify-between">
             <h1>site logo</h1>
 
             <button
@@ -169,9 +161,9 @@
                             href={link.to}
                             title={link.label}
                             class={[
-                                "flex items-center w-full gap-3 hover:bg-white hover:text-primary-main-black rounded-full py-2 px-2 transiion duration-200 first-letter:capitalize",
+                                "flex items-center w-full gap-3 hover:bg-primary-blue-accent hover:text-primary-deep-blue rounded-full py-2 px-2 transiion duration-200 first-letter:capitalize",
                                 page.url.pathname === link.to
-                                    ? "bg-white text-black"
+                                    ? "bg-blue-300 text-primary-deep-blue"
                                     : "",
                             ]}
                         >
@@ -181,42 +173,6 @@
                     </li>
                 {/each}
             </ul>
-        </div>
-
-        <!-- for the profile page -->
-        <div>
-            <a
-                href="/dashboard/account-profile"
-                title="Profile"
-                class="flex items-center border border-gray-100/50 rounded-xl text-white px-2 py-1 w-full"
-            >
-                <div class="flex items-center justify-between w-full">
-                    <div class="flex items-center gap-2">
-                        <div
-                            class="h-10 w-10 rounded-full bg-primary-main-orange text-orange-950 flex items-center justify-center"
-                        >
-                            <h1>
-                                {abbreviatedName(
-                                    `${data.user.first_name} ${data.user.last_name}`,
-                                )}
-                            </h1>
-                        </div>
-
-                        <div class="space-y-px">
-                            <h1 class="font-semibold capitalize">
-                                {data.user.first_name}
-                            </h1>
-                            <p class="first-letter:capitalize">
-                                get full details
-                            </p>
-                        </div>
-                    </div>
-
-                    <div>
-                        <ChevronRightIcon height="1.5em" />
-                    </div>
-                </div>
-            </a>
         </div>
     </nav>
 {:else}

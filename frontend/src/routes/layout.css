@@ -3,16 +3,19 @@
 @plugin "tailwindcss-motion";
 
 @theme {
-  --font-primary-main: Google-Sans, ui-sans-serif, system-ui, sans-serif;
+  --font-primary-main: SF-Pro, ui-sans-serif, system-ui, sans-serif;
   --color-primary-main-white: #ffffff;
-  -color-primary-main-black: #1a1a1a;
+  --color-primary-main-black: #1a1a1a;
   --color-primary-main-blue: #1a73e8;
   --color-primary-main-gray: #d3d3d3;
+  --color-primary-blue-accent: #d2e3fc;
+  --color-primary-deep-blue: #012c6f;
+  --color-primary-blue-hover: #4285f4;
 }
 
 @font-face {
-  font-family: "Google-Sans";
-  src: url("/fonts/GoogleSans-Regular.ttf") format("truetype");
+  font-family: "SF-Pro";
+  src: url("/fonts/SF-Pro.ttf") format("truetype");
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;

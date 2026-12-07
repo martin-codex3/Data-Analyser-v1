@@ -2,7 +2,7 @@
   import "./layout.css";
   import favicon from "#lib/assets/favicon.svg";
   import type { LayoutProps } from "./$types";
-  import { Toaster, toast } from "svelte-sonner";
+  import { Toaster } from "svelte-sonner";
 
   let { children }: LayoutProps = $props();
 </script>
@@ -11,7 +11,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<main>
+<main class="h-screen bg-primary-main-gray">
   <Toaster richColors position="top-right" />
   <section>
     {@render children()}
