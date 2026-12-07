@@ -8,13 +8,21 @@
     import CalendarIcon from "@iconify-svelte/tabler/calendar";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
     import ProfileCard from "#lib/components/cards/ProfileCard.svelte";
-    import { format, formatISO9075 } from "date-fns";
+    import { formatISO9075 } from "date-fns";
     import UpdateProfile from "#lib/components/modals/profiles/UpdateProfile.svelte";
     import SelectorIcon from "@iconify-svelte/tabler/selector";
     import PictureIcon from "@iconify-svelte/tabler/photo";
     import { PUBLIC_API_ENDPOINT } from "$app/env/public";
     import UploadProfilePicture from "#lib/components/modals/profiles/UploadProfilePicture.svelte";
-    import MoreOptions from "#lib/components/modals/options/MoreOptions.svelte";
+    import { fade } from "svelte/transition";
+    import CancelIcon from "@iconify-svelte/tabler/x";
+
+    // for the buttons
+    import BuildingStoreIcon from "@iconify-svelte/tabler/building-store";
+    import LockIcon from "@iconify-svelte/tabler/lock";
+    import PaletteIcon from "@iconify-svelte/tabler/palette";
+    import LogoutIcon from "@iconify-svelte/tabler/logout";
+    import TrashIcon from "@iconify-svelte/tabler/trash";
 
     const { data, form }: PageProps = $props();
 
@@ -178,6 +186,7 @@
                     <button
                         aria-label="open options"
                         title="More Options"
+                        onclick={handleOpenMoreOptions}
                         class="flex items-center justify-center cursor-pointer p-3 rounded-full bg-primary-main-gray hover:ring-1 transition duration-200"
                     >
                         <SelectorIcon height="1.5em" class="shrink-0" />
@@ -223,7 +232,86 @@
 
 <!-- for the other options -->
 {#if isOpeningOptions}
-    <MoreOptions closeModal={handleCloseMoreOptions} />
+    <div
+        in:fade={{ duration: 300 }}
+        out:fade={{ duration: 300 }}
+        class="fixed flex items-center justify-center inset-0 z-100 bg-black/20"
+    >
+        <div
+            class="w-full max-w-sm rounded-4xl bg-primary-main-white px-5 py-5 space-y-7"
+        >
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-xl font-semibold first-letter:capitalize">
+                        more options
+                    </h1>
+
+                    <button
+                        aria-label="button to close modal"
+                        onclick={handleCloseMoreOptions}
+                        class="flex items-center justfiy-center cursor-pointer hover:bg-primary-main-gray rounded-full transition duration-300 p-2"
+                    >
+                        <CancelIcon height="1.3em" class="shrink-0" />
+                    </button>
+                </div>
+                <!-- for the contents -->
+                <div class="space-y-1">
+                    <button
+                        aria-label="manage your business"
+                        title="Manage your business"
+                        class="flex items-center gap-2.5 cursor-pointer hover:bg-primary-blue-accent hover:text-primary-deep-blue transition duration-200 p-2 w-full rounded-full"
+                    >
+                        <BuildingStoreIcon height="1.25em" class="shrink-0" />
+                        <span class="first-letter:capitalize">
+                            manage your business
+                        </span>
+                    </button>
+
+                    <button
+                        aria-label="update your password"
+                        title="Update your password"
+                        class="flex items-center gap-2.5 cursor-pointer hover:bg-primary-blue-accent hover:text-primary-deep-blue transition duration-200 p-2 w-full rounded-full"
+                    >
+                        <LockIcon height="1.25em" class="shrink-0" />
+                        <span class="first-letter:capitalize">
+                            update your password
+                        </span>
+                    </button>
+
+                    <button
+                        aria-label="themes and colors"
+                        title="Themes and colors"
+                        class="flex items-center gap-2.5 cursor-pointer hover:bg-primary-blue-accent hover:text-primary-deep-blue transition duration-200 p-2 w-full rounded-full"
+                    >
+                        <PaletteIcon height="1.25em" class="shrink-0" />
+                        <span class="first-letter:capitalize">
+                            themes and colors
+                        </span>
+                    </button>
+
+                    <button
+                        aria-label="log out"
+                        title="Log out"
+                        class="flex items-center gap-2.5 cursor-pointer hover:bg-primary-blue-accent hover:text-primary-deep-blue transition duration-200 p-2 w-full rounded-full"
+                    >
+                        <LogoutIcon height="1.25em" class="shrink-0" />
+                        <span class="first-letter:capitalize">log out</span>
+                    </button>
+
+                    <button
+                        aria-label="delete account"
+                        title="Delete account"
+                        class="flex items-center gap-2.5 cursor-pointer hover:bg-primary-blue-accent hover:text-primary-deep-blue transition duration-200 p-2 w-full rounded-full"
+                    >
+                        <TrashIcon height="1.25em" class="shrink-0" />
+                        <span class="first-letter:capitalize">
+                            delete account
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 {/if}
 
 <!-- for uploading the profile image here -->
