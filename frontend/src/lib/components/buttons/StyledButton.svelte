@@ -12,7 +12,7 @@
     <button
         aria-label="Button component"
         title="Click to send"
-        class="flex items-center justify-center rounded-full h-12 font-semibold cursor-pointer bg-primary-main-orange text-primary-main-black w-44"
+        class="flex items-center justify-center rounded-full h-10 cursor-pointer bg-primary-main-blue text-primary-main-white w-44"
     >
         {#if isLoading}
             <div class="flex items-center gap-2">

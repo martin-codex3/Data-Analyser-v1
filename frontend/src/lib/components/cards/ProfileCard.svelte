@@ -69,7 +69,7 @@
                     aria-label="The open details button"
                     title="Open Update Modal"
                     onclick={handleOpenModal}
-                    class="flex items-center justify-center cursor-pointer hover:bg-primary-slight-black/40 p-2 rounded-full"
+                    class="flex items-center justify-center cursor-pointer hover:bg-primary-blue-accent p-2 rounded-full"
                 >
                     <PencilIcon height="1.3em" class="shrink-0" />
                 </button>

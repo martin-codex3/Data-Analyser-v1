@@ -26,8 +26,8 @@
         {name}
         {value}
         class={[
-            "w-full outline-none mt-1 px-2 py-3 rounded-lg border bg-transparent focus:ring-primary-main-orange focus:border-primary-main-orange",
-            inputError ? "border-red-500" : "border-white",
+            "w-full outline-none mt-1 px-2 py-3 rounded-lg border bg-transparent focus:ring-primary-main-blue focus:border-primary-main-blue",
+            inputError ? "border-red-500" : "border-gray-400",
         ]}></textarea>
     {@render formError(inputError)}
 </div>
