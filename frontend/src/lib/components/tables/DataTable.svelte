@@ -15,7 +15,7 @@
 
 <div
     class={[
-        "relative bg-primary-slight-black rounded-4xl h-[calc(100vh-2rem)]",
+        "relative bg-primary-main-white rounded-4xl h-[calc(100vh-2rem)]",
         toggleNavigation.toggle ? "w-full" : "w-full",
     ]}
 >
@@ -31,7 +31,7 @@
                             (e.target as HTMLInputElement).value,
                         )}
                     placeholder="Search all columns"
-                    class="w-full border outline-none px-3 bg-transparent rounded-xl border-white ring-0"
+                    class="w-full border outline-none px-3 py-2 bg-transparent rounded-full border-gray-400 ring-0"
                 />
             </div>
 
@@ -39,18 +39,10 @@
                 <button
                     aria-label="refresh data"
                     title="New File"
-                    class="flex items-center justify-center gap-2 font-semibold text-sm p-2 rounded-lg bg-primary-main-orange text-black cursor-pointer transition duration-200"
+                    class="flex items-center justify-center gap-2 font-semibold text-sm py-2 px-3 rounded-full bg-primary-main-blue text-white cursor-pointer transition duration-200"
                 >
                     <IconPlus height="1.5em" class="shrink-0" />
                     <span class="first-letter:capitalize">new file</span>
-                </button>
-
-                <button
-                    aria-label="refresh data"
-                    title="Refresh"
-                    class="flex items-center justify-center p-2 rounded-full text-gray-300 bg-black hover:border-black/10 cursor-pointer transition duration-200"
-                >
-                    <ReloadIcon height="1.5em" class="shrink-0" />
                 </button>
             </div>
         </div>
@@ -63,7 +55,7 @@
                             {#each headerGroup.headers as header}
                                 <th
                                     onclick={header.column.getToggleSortingHandler()}
-                                    class="text-start p-4 font-normal border-b border-b-white/10 cursor-pointer hover:bg-black/30"
+                                    class="text-start p-4 font-normal border-b border-b-primary-main-gray cursor-pointer hover:bg-gray-50"
                                 >
                                     <div class="flex items-center gap-2">
                                         {#if !header.isPlaceholder}
@@ -96,7 +88,7 @@
                 <tbody class="max-w-full">
                     {#each table.getRowModel().rows as rows (rows.id)}
                         <tr
-                            class="relative odd:bg-black/10 text-start border-b border-b-white/10"
+                            class="relative odd:bg-gray-100 text-start border-b border-primary-main-gray"
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
                                 <td class="font-normal p-4 py-5">
@@ -130,7 +122,7 @@
                     title="Previous"
                     onclick={() => table.previousPage()}
                     disabled={!table.getCanPreviousPage()}
-                    class="flex items-center justify-center disabled:bg-white/70 rounded-lg px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                    class="flex items-center justify-center disabled:bg-primary-main-gray rounded-lg px-3 text-sm font-semibold py-2 bg-primary-blue-accent cursor-pointer"
                 >
                     <ChevronLeftIcon height="1.3em" />
                     <span class="first-letter:capitalize">prev</span>
@@ -141,7 +133,7 @@
                     title="Next"
                     onclick={() => table.nextPage()}
                     disabled={!table.getCanNextPage()}
-                    class="flex items-center justify-cneter disabled:bg-white/70 rounded-lg px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                    class="flex items-center justify-cneter disabled:bg-primary-main-gray rounded-lg px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
                 >
                     <span class="first-letter:capitalize">next</span>
                     <ChevronRightIcon height="1.3em" />
@@ -158,7 +150,7 @@
                         table.setPageSize(
                             Number((e.target as HTMLSelectElement).value),
                         )}
-                    class="outline-none ring-0 rounded-lg border-none text-black"
+                    class="outline-none ring-0 rounded-lg border-none bg-primary-main-gray"
                 >
                     {#each pageSizes as size (size)}
                         <option value={size}>Show {size}</option>

@@ -161,9 +161,9 @@
                             href={link.to}
                             title={link.label}
                             class={[
-                                "flex items-center w-full gap-3 hover:bg-primary-blue-accent hover:text-primary-deep-blue rounded-full py-2 px-2 transiion duration-200 first-letter:capitalize",
+                                "flex items-center w-full gap-3 hover:bg-primary-main-gray rounded-full py-2 px-2 transiion duration-200 first-letter:capitalize",
                                 page.url.pathname === link.to
-                                    ? "bg-blue-300 text-primary-deep-blue"
+                                    ? "bg-primary-blue-accent text-primary-deep-blue"
                                     : "",
                             ]}
                         >
