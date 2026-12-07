@@ -10,7 +10,7 @@
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { PageProps } from "./$types";
     import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
-    import { format } from "date-fns";
+    import { format, formatISO9075 } from "date-fns";
     import IconPlus from "@iconify-svelte/tabler/plus";
     import IconPencil from "@iconify-svelte/tabler/pencil";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
@@ -54,6 +54,11 @@
         {
             accessorKey: "document_size",
             header: "Document size",
+            cell: ({ row }) => {
+                return Intl.NumberFormat(row.original.document_size, {
+                    unitDisplay: "short",
+                });
+            },
         },
         {
             accessorKey: "processed_by",
@@ -63,7 +68,9 @@
             accessorKey: "uploaded_date",
             header: "Uploaded date",
             cell: ({ row }) => {
-                return `${format(row.original.uploaded_date, "MM-dd-yyyy")}`;
+                return formatISO9075(row.original.uploaded_date, {
+                    representation: "date",
+                });
             },
         },
     ];

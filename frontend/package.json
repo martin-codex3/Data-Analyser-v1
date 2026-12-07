@@ -34,6 +34,7 @@
 		"@iconify-svelte/tabler": "gitlab:iconify-icons/svelte#tabler",
 		"@tabler/icons": "^3.50.0",
 		"@tanstack/svelte-table": "^9.3.2",
+		"byte-size": "^9.0.2",
 		"countries-list": "^3.4.1",
 		"svelte-sonner": "^1.2.2"
 	}
