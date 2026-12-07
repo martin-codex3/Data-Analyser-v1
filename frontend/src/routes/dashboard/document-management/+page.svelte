@@ -4,7 +4,6 @@
     import IconClose from "@iconify-svelte/tabler/x";
 
     import { createTable, type ColumnDef } from "@tanstack/svelte-table";
-    import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
     import { features } from "#lib/components/tables/table_features.ts";
@@ -13,8 +12,11 @@
     import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
     import { format } from "date-fns";
     import IconPlus from "@iconify-svelte/tabler/plus";
+    import IconPencil from "@iconify-svelte/tabler/pencil";
+    import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
+    import SvgLoader from "@iconify-svelte/svg-spinners/180-ring";
 
-    const { data }: PageProps = $props();
+    const { data, form }: PageProps = $props();
 
     interface Props {
         title: string;
@@ -87,6 +89,13 @@
             return data.documents;
         },
     });
+
+    let errorText: string = $state("");
+
+    $effect(() => {
+        if (form?.message) {
+        }
+    });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
@@ -130,7 +139,7 @@
         <div
             in:fly={{ duration: 300, y: -100 }}
             out:fly={{ duration: 300, y: -100 }}
-            class="w-full max-w-sm rounded-4xl bg-primary-main-white px-5 py-4"
+            class="w-full max-w-sm rounded-4xl bg-primary-main-white px-5 py-4 space-y-8"
         >
             <!-- for the modal headers -->
             <div class="flex items-center justify-between">
@@ -146,7 +155,7 @@
             </div>
 
             <div class="space-y-2">
-                <h1 class="text-base font-semibold">
+                <h1 class="text-base">
                     The following are the accepted formats for uploading:
                 </h1>
                 <ul class="flex flex-wrap gap-2 text-sm">
@@ -177,7 +186,7 @@
 
             <div>
                 <form
-                    action="?/updloadDocument"
+                    action="?/uploadDocument"
                     method="POST"
                     enctype="multipart/form-data"
                     use:enhance={() => {
@@ -187,17 +196,57 @@
                             isUploadingDocument = false;
 
                             if (result.type === "failure") {
-                                toast.error;
+                                toast.error("Error");
+                            }
+
+                            if (result.type === "error") {
+                                toast.error("Error");
+                            }
+
+                            if (result.type === "success") {
+                                toast.success("Success");
                             }
                         };
                     }}
                 >
-                    <div>
-                        <input
-                            type="file"
-                            accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"
-                            class="outline-none ring-0 border border-gray-200 w-full px-2 py-2 rounded-full"
-                        />
+                    <div class="input__wrapper space-y-7">
+                        <div>
+                            <TextAreaInput
+                                label="Description"
+                                name="description"
+                                id="Description"
+                                placeholder="Enter file description..."
+                                value=""
+                                inputError=""
+                            />
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <input
+                                type="file"
+                                name="file"
+                                accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"
+                                class="outline-none ring-0 border border-gray-200 w-full px-2 py-2 rounded-full"
+                            />
+
+                            <button
+                                aria-label="upload files"
+                                title="Upload files"
+                                class="flex items-center justify-center p-3 rounded-full bg-primary-main-blue text-primary-main-white cursor-pointer"
+                            >
+                                {#if isUploadingDocument}
+                                    <SvgLoader
+                                        height="1.2em"
+                                        class="shrink-0"
+                                    />
+                                {:else}
+                                    <IconPencil
+                                        height="1.2em"
+                                        class="shrink-0"
+                                    />
+                                {/if}
+                            </button>
+                        </div>
                     </div>
                 </form>
             </div>

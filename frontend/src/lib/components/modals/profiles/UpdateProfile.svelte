@@ -68,7 +68,6 @@
             <div class="space-y-5">
                 {#if name === "bio"}
                     <TextAreaInput
-                        type="text"
                         {name}
                         id={label}
                         placeholder=""

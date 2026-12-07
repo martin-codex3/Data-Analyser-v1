@@ -6,7 +6,6 @@
         value: string;
         inputError: string | undefined;
         name: string;
-        type: string;
     }
 
     const { label, id, placeholder, value, inputError, name }: Props = $props();
