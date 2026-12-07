@@ -14,7 +14,7 @@
     import PictureIcon from "@iconify-svelte/tabler/photo";
     import { PUBLIC_API_ENDPOINT } from "$app/env/public";
     import UploadProfilePicture from "#lib/components/modals/profiles/UploadProfilePicture.svelte";
-    import { fade } from "svelte/transition";
+    import { fade, fly } from "svelte/transition";
     import CancelIcon from "@iconify-svelte/tabler/x";
 
     // for the buttons
@@ -23,6 +23,7 @@
     import PaletteIcon from "@iconify-svelte/tabler/palette";
     import LogoutIcon from "@iconify-svelte/tabler/logout";
     import TrashIcon from "@iconify-svelte/tabler/trash";
+    import { goto } from "$app/navigation";
 
     const { data, form }: PageProps = $props();
 
@@ -238,6 +239,7 @@
         class="fixed flex items-center justify-center inset-0 z-100 bg-black/20"
     >
         <div
+            in:fly={{ y: -50, duration: 300 }}
             class="w-full max-w-sm rounded-4xl bg-primary-main-white px-5 py-5 space-y-7"
         >
             <div class="space-y-4">
@@ -259,6 +261,7 @@
                     <button
                         aria-label="manage your business"
                         title="Manage your business"
+                        onclick={() => goto("/dashboard/organisation-profile")}
                         class="flex items-center gap-2.5 cursor-pointer hover:bg-primary-blue-accent hover:text-primary-deep-blue transition duration-200 p-2 w-full rounded-full"
                     >
                         <BuildingStoreIcon height="1.25em" class="shrink-0" />

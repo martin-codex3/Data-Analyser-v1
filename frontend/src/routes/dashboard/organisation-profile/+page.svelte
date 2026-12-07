@@ -211,9 +211,9 @@
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
     <div
-        class="w-full max-w-4xl rounded-4xl bg-primary-slight-black h-[calc(100vh-2rem)] px-5 py-5"
+        class="w-full max-w-4xl rounded-4xl bg-primary-main-white h-[calc(100vh-1rem)] px-5"
     >
-        <div class="h-full overflow-auto scrollbar-thin space-y-10 px-5">
+        <div class="h-full overflow-auto scrollbar-thin space-y-10 px-5 py-5">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-5">
                     <div class="rounded-full h-32 w-32 border"></div>
