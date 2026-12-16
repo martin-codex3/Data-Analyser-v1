@@ -96,7 +96,9 @@
                 `Document ${selectedDocument.original.document_name} selected`,
             );
 
-            goto(`/dashboard/document-management/${selectedDocument.id}`);
+            goto(
+                `/dashboard/document-management/${selectedDocument.original.id}`,
+            );
         }
     });
 </script>
