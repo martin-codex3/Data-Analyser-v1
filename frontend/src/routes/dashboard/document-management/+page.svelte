@@ -18,6 +18,8 @@
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import { FlexRender } from "@tanstack/svelte-table";
     import UploadDocument from "#lib/components/modals/documents/UploadDocument.svelte";
+    import { toast } from "svelte-sonner";
+    import { goto } from "$app/navigation";
 
     let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
 
@@ -85,6 +87,18 @@
             return data.documents;
         },
     });
+
+    const selectedDocument = $derived(table.getSelectedRowModel().rows[0]);
+
+    $effect(() => {
+        if (selectedDocument) {
+            toast.info(
+                `Document ${selectedDocument.original.document_name} selected`,
+            );
+
+            goto(`/dashboard/document-management/${selectedDocument.id}`);
+        }
+    });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
@@ -96,6 +110,27 @@
         ]}
     >
         <div class="h-full flex flex-col items-stretch justify-between">
+            <!-- table header -->
+            <div class="flex items-center justify-between px-5 py-5">
+                <div class="max-w-xl">
+                    <input
+                        type="search"
+                        class="w-full rounded-xl px-4 py-2 borderborder-gray-300 outline-none ring-0 focus:ring-0 focus:outline-none bg-gray-50"
+                        placeholder="search all columns..."
+                    />
+                </div>
+
+                <div>
+                    <button
+                        aria-label="new document button"
+                        title="New Document"
+                        onclick={handleOpenFileUploadModal}
+                        class="bg-primary-main-blue cursor-pointer rounded-xl flex items-center justify-center text-blue-50 px-4 py-2"
+                    >
+                        <span>Add new document</span>
+                    </button>
+                </div>
+            </div>
             <div class="h-full overflow-auto scrollbar-none">
                 <table class="w-full table-auto border-collapse">
                     <thead>
@@ -137,7 +172,13 @@
                     <tbody class="max-w-full">
                         {#each table.getRowModel().rows as rows (rows.id)}
                             <tr
-                                class="relative odd:bg-gray-100 text-start text-sm border-b border-primary-main-gray"
+                                onclick={rows.getToggleSelectedHandler()}
+                                class={[
+                                    "relative  text-start cursor-pointer border-b border-primary-main-gray",
+                                    rows.getIsSelected()
+                                        ? "bg-blue-50 text-blue-950"
+                                        : "odd:bg-gray-100 even:bg-primary-main-white",
+                                ]}
                             >
                                 {#each rows.getAllCells() as cell (cell.id)}
                                     <td class="font-normal p-3 py-3">

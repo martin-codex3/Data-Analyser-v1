@@ -28,8 +28,6 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
 
     return { documents }
-
-
 }
 
 export const actions: Actions = {
