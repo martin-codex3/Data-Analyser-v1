@@ -11,7 +11,6 @@ from app.models.documents.document_model import Document
 from app.models.tenant_users.tenant_user import TenantUsers
 from app.models.tenants.tenant_model import Tenant
 from app.schemas.documents.document_schema import (
-    CreateDocumentSchema,
     DocumentResponseSchema,
 )
 from app.services.tenant_service import CurrentUser
@@ -89,14 +88,18 @@ async def upload_file(
     finally:
         await file.close()
 
-    document_data = CreateDocumentSchema(document_description=document_description)
+    if len(document_description) < 5:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Description should have atleast 5 characters",
+        )
 
     new_document = Document(
         document_name=file.filename,
         document_size=str(file.size),
         document_version="version 1",
         document_status="active",
-        document_description=document_data.document_description,
+        document_description=document_description,
         processed_by=f"{current_user.first_name} {current_user.last_name}",
         document_path=new_file,
         document_type=file.content_type,
@@ -143,3 +146,15 @@ async def get_all_documents(
     documents = statement.scalars().all()
 
     return documents
+
+
+@document_router.get(
+    "/{user_id}/document/{document_id}", response_model=DocumentResponseSchema
+)
+async def get_document_details(
+    user_id: uuid.UUID,
+    document_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get the document details"""
