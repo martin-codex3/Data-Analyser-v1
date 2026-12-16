@@ -57,6 +57,25 @@ class DocumentService:
 
         return document if not None else None
 
+    async def check_document_exists(
+        self, current_user: CurrentUser, document_name: str, session: AsyncSession
+    ):
+        """This will check if the document already exists"""
+        tenant = await self.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(Document).where(
+                func.lower(Document.document_name) == document_name.lower(),
+                Document.tenant_id == tenant.id,
+            )
+        )
+
+        document = statement.scalars().first()
+
+        return bool(document)
+
     async def upload_new_document(
         self,
         current_user: CurrentUser,
