@@ -1,9 +1,12 @@
+import uuid
+
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.models.documents.document_model import Document
 from app.models.tenant_users.tenant_user import TenantUsers
 from app.models.tenants.tenant_model import Tenant
+from app.schemas.documents.document_schema import CreateDocumentSchema
 from app.services.tenant_service import CurrentUser
 
 
@@ -27,3 +30,37 @@ class DocumentService:
         tenant = await self.get_current_tenant(
             current_user=current_user, session=session
         )
+
+        statement = await session.execute(
+            select(Document).where(Document.tenant_id == tenant.id)
+        )
+
+        tenants = statement.scalars().all()
+
+        return tenants
+
+    async def get_document_details(
+        self, current_user: CurrentUser, document_id: uuid.UUID, session: AsyncSession
+    ):
+        """This will get the document based on the ID"""
+        tenant = await self.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(Document).where(
+                Document.id == document_id, Document.tenant_id == tenant.id
+            )
+        )
+
+        document = statement.scalars().first()
+
+        return document if not None else None
+
+    async def upload_new_document(
+        self,
+        current_user: CurrentUser,
+        document_data: CreateDocumentSchema,
+        session: AsyncSession,
+    ):
+        """This will create a new upload new document"""
