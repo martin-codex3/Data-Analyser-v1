@@ -1,26 +1,27 @@
 <script lang="ts">
-    import { fade, fly, slide } from "svelte/transition";
-    import IconClose from "@iconify-svelte/tabler/x";
-
     import { createTable, type ColumnDef } from "@tanstack/svelte-table";
-    import { enhance } from "$app/forms";
-    import { toast } from "svelte-sonner";
+
     import { features } from "#lib/components/tables/table_features.ts";
-    import DataTable from "#lib/components/tables/DataTable.svelte";
+
     import type { PageProps } from "./$types";
     import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
     import { formatISO9075 } from "date-fns";
-    import IconPlus from "@iconify-svelte/tabler/plus";
-    import IconPencil from "@iconify-svelte/tabler/pencil";
-    import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
-    import SvgLoader from "@iconify-svelte/svg-spinners/180-ring";
+
     import byteSize from "byte-size";
-    import IconList from "@iconify-svelte/tabler/layout-list";
-    import IconGrid from "@iconify-svelte/tabler/layout-grid";
+
+    import IconArrowsUpDown from "@iconify-svelte/tabler/arrows-up-down";
+    import IconSortAscending from "@iconify-svelte/tabler/sort-ascending";
+    import IconSortDescending from "@iconify-svelte/tabler/sort-descending";
+    import ChevronLeftIcon from "@iconify-svelte/tabler/chevron-left";
+    import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
+
+    import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
+    import { FlexRender } from "@tanstack/svelte-table";
+    import UploadDocument from "#lib/components/modals/documents/UploadDocument.svelte";
+
+    let pageSizes: number[] = $state([10, 20, 30, 40, 50]);
 
     const { data, form }: PageProps = $props();
-
-    let isUploadingDocument: boolean = $state(false);
 
     // opening the file uploading modal
     let toggleFileUpload: boolean = $state(false);
@@ -79,181 +80,138 @@
             return columns;
         },
         enableMultiRowSelection: false,
+        enableRowSelection: true,
         get data() {
             return data.documents;
         },
-    });
-
-    let errorText: string = $state("");
-
-    $effect(() => {
-        if (form?.message) {
-            errorText = form?.message;
-        }
-
-        if (form?.problem?.detail) {
-            errorText = form.problem.detail;
-        }
-
-        if (form?.problem?.title) {
-            errorText = form?.problem?.title;
-        }
-    });
-
-    const fieldError = $derived((field: string) => {
-        return form?.problem?.errors?.find((e) => field === e.pointer);
     });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-end">
     <!-- for the preview card here -->
-    <DataTable {table}>
-        <div class="flex items-center px-5 py-5 justify-between">
-            <div class="hidden md:block">
-                <input
-                    type="search"
-                    value={table.atoms.globalFilter.get() ?? ""}
-                    oninput={(e) =>
-                        table.setGlobalFilter(
-                            (e.target as HTMLInputElement).value,
-                        )}
-                    placeholder="Search all columns"
-                    class="w-xl border outline-none px-3 py-3 bg-transparent rounded-full border-gray-400 ring-0"
-                />
+    <div
+        class={[
+            "relative bg-primary-main-white rounded-4xl h-[calc(100vh-1rem)]",
+            toggleNavigation.toggle ? "w-full" : "w-full",
+        ]}
+    >
+        <div class="h-full flex flex-col items-stretch justify-between">
+            <div class="h-full overflow-auto scrollbar-none">
+                <table class="w-full table-auto border-collapse">
+                    <thead>
+                        {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
+                            <tr class="">
+                                {#each headerGroup.headers as header}
+                                    <th
+                                        onclick={header.column.getToggleSortingHandler()}
+                                        class="text-start p-3 font-normal border-b border-b-primary-main-gray cursor-pointer hover:bg-gray-50"
+                                    >
+                                        <div class="flex items-center gap-2">
+                                            {#if !header.isPlaceholder}
+                                                <FlexRender {header} />
+                                            {/if}
+
+                                            {#if header.column.getIsSorted() === "asc"}
+                                                <IconSortAscending
+                                                    height="1.2em"
+                                                    class="shrink-0"
+                                                />
+                                            {:else if header.column.getIsSorted() === "desc"}
+                                                <IconSortDescending
+                                                    height="1.2em"
+                                                    class="shrink-0"
+                                                />
+                                            {:else if header.column.getCanSort()}
+                                                <IconArrowsUpDown
+                                                    height="1.2em"
+                                                    class="shrink-0"
+                                                />
+                                            {/if}
+                                        </div>
+                                    </th>
+                                {/each}
+                            </tr>
+                        {/each}
+                    </thead>
+
+                    <tbody class="max-w-full">
+                        {#each table.getRowModel().rows as rows (rows.id)}
+                            <tr
+                                class="relative odd:bg-gray-100 text-start text-sm border-b border-primary-main-gray"
+                            >
+                                {#each rows.getAllCells() as cell (cell.id)}
+                                    <td class="font-normal p-3 py-3">
+                                        <FlexRender {cell} />
+                                    </td>
+                                {/each}
+
+                                {#if rows.getAllCells().length === 0}
+                                    <td class="">
+                                        <div>
+                                            <h1>No records available</h1>
+                                        </div>
+                                    </td>
+                                {/if}
+                            </tr>
+                        {/each}
+                    </tbody>
+                </table>
             </div>
 
-            <div class="flex items-center gap-3">
+            <!-- for the table footer here -->
+            <div class="flex items-center justify-between gap-10 px-20 py-3">
                 <div>
-                    <button aria-label="list layout"></button>
+                    <h1 class="first-letter:capitalize font-semibold">
+                        showing {table.getPageCount()} of {table.getRowCount()}
+                    </h1>
                 </div>
-                <button
-                    aria-label="add new data"
-                    title="New File"
-                    onclick={handleOpenFileUploadModal}
-                    class="flex items-center justify-center gap-2 font-semibold text-sm py-3 px-3 rounded-full bg-primary-main-blue text-white cursor-pointer transition duration-200"
-                >
-                    <IconPlus height="1.5em" class="shrink-0" />
-                    <span class="first-letter:capitalize">new file</span>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button
+                        aria-label="pagination-page-1"
+                        title="Previous"
+                        onclick={() => table.previousPage()}
+                        disabled={!table.getCanPreviousPage()}
+                        class="flex items-center justify-center disabled:bg-primary-main-gray rounded-lg px-3 text-sm font-semibold py-2 bg-primary-blue-accent cursor-pointer"
+                    >
+                        <ChevronLeftIcon height="1.3em" />
+                        <span class="first-letter:capitalize">prev</span>
+                    </button>
+
+                    <button
+                        aria-label="pagination-page-1"
+                        title="Next"
+                        onclick={() => table.nextPage()}
+                        disabled={!table.getCanNextPage()}
+                        class="flex items-center justify-cneter disabled:bg-primary-main-gray rounded-lg px-3 text-sm font-semibold py-2 bg-white text-black cursor-pointer"
+                    >
+                        <span class="first-letter:capitalize">next</span>
+                        <ChevronRightIcon height="1.3em" />
+                    </button>
+                </div>
+
+                <!-- for the range selector -->
+                <div>
+                    <select
+                        name=""
+                        id=""
+                        value={table.atoms.pagination.get().pageSize}
+                        onchange={(e) =>
+                            table.setPageSize(
+                                Number((e.target as HTMLSelectElement).value),
+                            )}
+                        class="outline-none ring-0 rounded-lg border-none bg-primary-main-gray"
+                    >
+                        {#each pageSizes as size (size)}
+                            <option value={size}>Show {size}</option>
+                        {/each}
+                    </select>
+                </div>
             </div>
         </div>
-    </DataTable>
+    </div>
 </div>
 
 <!-- for the more options -->
 {#if toggleFileUpload}
-    <div
-        in:fade={{ duration: 300 }}
-        class="fixed inset-0 h-screen flex items-center justify-center bg-black/10 backdrop-blur-xs px-5"
-    >
-        <div
-            in:fly={{ duration: 300, y: -100 }}
-            out:fly={{ duration: 300, y: -100 }}
-            class="w-full max-w-sm rounded-4xl bg-primary-main-white px-5 py-4 space-y-8"
-        >
-            <!-- for the modal headers -->
-            <div class="flex items-center justify-between">
-                <h1 class="text-xl font-semibold capitalize">upload files</h1>
-                <button
-                    aria-label="close modal"
-                    title="Close Modal"
-                    onclick={handleCloseFileUploadModal}
-                    class="flex items-center justify-center hover:bg-primary-main-gray rounded-full p-2 transition duration-200 cursor-pointer"
-                >
-                    <IconClose height="1.3em" class="shrink-0" />
-                </button>
-            </div>
-
-            <div class="space-y-2">
-                <h1 class="text-base">
-                    The following are the accepted formats for uploading:
-                </h1>
-                <ul class="flex flex-wrap gap-2 text-sm">
-                    <li
-                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
-                    >
-                        PDF <span class="text-xs text-gray-500">(.pdf)</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div>
-                <form
-                    action="?/uploadDocument"
-                    method="POST"
-                    enctype="multipart/form-data"
-                    use:enhance={() => {
-                        isUploadingDocument = true;
-                        return async ({ result, update }) => {
-                            await update();
-                            isUploadingDocument = false;
-
-                            if (result.type === "failure") {
-                                toast.error(errorText);
-                            }
-
-                            if (result.type === "error") {
-                                toast.error(errorText);
-                            }
-
-                            if (result.type === "success") {
-                                toast.success("Success");
-                            }
-                        };
-                    }}
-                >
-                    <div class="input__wrapper space-y-7">
-                        <div>
-                            <TextAreaInput
-                                label="Description"
-                                name="document_description"
-                                id="Description"
-                                placeholder="Enter file description..."
-                                value=""
-                                inputError={fieldError("#/document_description")
-                                    ?.detail}
-                            />
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <div>
-                                <input
-                                    type="file"
-                                    name="file"
-                                    accept=".pdf,application/pdf"
-                                    class={[
-                                        "outline-none ring-0 border border-gray-200 w-full px-3 py-3 rounded-full",
-                                        form?.message
-                                            ? "border-red-600 bg-red-50"
-                                            : "",
-                                        fieldError("#/file")?.detail
-                                            ? "border-red-600 bg-red-50"
-                                            : "",
-                                    ]}
-                                />
-                            </div>
-
-                            <button
-                                aria-label="upload files"
-                                title="Upload files"
-                                class="flex items-center justify-center p-3 rounded-full bg-primary-main-blue text-primary-main-white cursor-pointer"
-                            >
-                                {#if isUploadingDocument}
-                                    <SvgLoader
-                                        height="1.2em"
-                                        class="shrink-0"
-                                    />
-                                {:else}
-                                    <IconPencil
-                                        height="1.2em"
-                                        class="shrink-0"
-                                    />
-                                {/if}
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    <UploadDocument {form} closeModal={handleCloseFileUploadModal} />
 {/if}
