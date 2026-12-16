@@ -11,7 +11,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<main class="h-screen bg-primary-main-gray">
+<main class="">
   <Toaster richColors position="top-right" />
   <section>
     {@render children()}

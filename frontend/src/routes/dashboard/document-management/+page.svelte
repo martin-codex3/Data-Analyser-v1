@@ -15,15 +15,11 @@
     import IconPencil from "@iconify-svelte/tabler/pencil";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
     import SvgLoader from "@iconify-svelte/svg-spinners/180-ring";
+    import byteSize from "byte-size";
+    import IconList from "@iconify-svelte/tabler/layout-list";
+    import IconGrid from "@iconify-svelte/tabler/layout-grid";
 
     const { data, form }: PageProps = $props();
-
-    interface Props {
-        title: string;
-        label: string;
-        Icon?: any;
-        onClick?: () => void;
-    }
 
     let isUploadingDocument: boolean = $state(false);
 
@@ -50,14 +46,15 @@
         {
             accessorKey: "document_type",
             header: "Document type",
+            cell: ({ cell, row }) => {
+                return `${row.original.document_type.slice(0, 15)}...`;
+            },
         },
         {
             accessorKey: "document_size",
             header: "Document size",
             cell: ({ row }) => {
-                return Intl.NumberFormat(row.original.document_size, {
-                    unitDisplay: "short",
-                });
+                return byteSize(Number(row.original.document_size));
             },
         },
         {
@@ -132,8 +129,11 @@
             </div>
 
             <div class="flex items-center gap-3">
+                <div>
+                    <button aria-label="list layout"></button>
+                </div>
                 <button
-                    aria-label="refresh data"
+                    aria-label="add new data"
                     title="New File"
                     onclick={handleOpenFileUploadModal}
                     class="flex items-center justify-center gap-2 font-semibold text-sm py-3 px-3 rounded-full bg-primary-main-blue text-white cursor-pointer transition duration-200"

@@ -46,9 +46,7 @@
             </div>
 
             <div class="space-y-2">
-                <h1
-                    class="text-4xl lg:text-6xl font-extrabold first-letter:uppercase"
-                >
+                <h1 class="text-4xl font-extrabold first-letter:uppercase">
                     create account
                 </h1>
                 <p class="text-xl first-letter:capitalize">
@@ -161,16 +159,15 @@
                                     placeholder=""
                                     inputError={fieldErrors("#/business_type")
                                         ?.detail}
-                                    value=""
                                     label="Business type"
                                 >
                                     <option value="">Select option</option>
                                     <option value="Private">Private</option>
                                     <option value="Health">Health</option>
                                     <option value="Education">Education</option>
-                                    <option value="Agriculture"
-                                        >Agriculture</option
-                                    >
+                                    <option value="Agriculture">
+                                        Agriculture
+                                    </option>
                                     <option value="Other">Other</option>
                                 </SelectInput>
                             </div>

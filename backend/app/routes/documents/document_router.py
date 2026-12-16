@@ -99,7 +99,6 @@ async def upload_file(
         document_description=document_data.document_description,
         processed_by=f"{current_user.first_name} {current_user.last_name}",
         document_path=new_file,
-        content_type=file.content_type,
         document_type=file.content_type,
         tenant=tenant,
     )

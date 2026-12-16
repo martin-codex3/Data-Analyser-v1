@@ -259,7 +259,12 @@
     </nav>
 {/if}
 
-<main class={[toggleNavigation.toggle ? "ms-90 px-3" : "ms-23 px-3"]}>
+<main
+    class={[
+        toggleNavigation.toggle ? "ms-90 px-3" : "ms-23 px-3",
+        "min-h-screen bg-primary-main-gray",
+    ]}
+>
     <section>
         {@render children()}
     </section>

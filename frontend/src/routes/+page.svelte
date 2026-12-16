@@ -33,7 +33,7 @@
     <!-- for the form here -->
     <div class="space-y-10">
       <div class="space-y-2">
-        <h1 class="text-4xl lg:text-6xl font-extrabold first-letter:uppercase">
+        <h1 class="text-4xl font-extrabold first-letter:uppercase">
           welcome back
         </h1>
         <p class="text-xl">log in to access your account and all features.</p>
@@ -104,9 +104,9 @@
 
       <div class="flex items-center gap-2">
         <p>Don't have an accoun?</p>
-        <a href="/create-account" class="underline text-lg underline-offset-4"
-          >Create account</a
-        >
+        <a href="/create-account" class="underline text-lg underline-offset-4">
+          Create account
+        </a>
       </div>
     </div>
 
