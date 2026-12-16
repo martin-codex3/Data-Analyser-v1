@@ -67,7 +67,7 @@ export const actions: Actions = {
 
         if (!response.ok) {
             const problem: ValidationErrors = await response.json();
-            console.log(fileData);
+            console.log(problem)
             return fail(response.status, { problem });
         }
 

@@ -17,8 +17,8 @@
     import ClosePanelIcon from "@iconify-svelte/tabler/menu-2";
     import IconLayoutSidebarRightCollapse from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
     import { PUBLIC_API_ENDPOINT } from "$app/env/public";
-    import { fly, slide } from "svelte/transition";
     import { goto } from "$app/navigation";
+    import { slide } from "svelte/transition";
 
     let { children, data }: LayoutProps = $props();
 
@@ -204,9 +204,11 @@
         </div>
     </nav>
 {:else}
-    <nav class="fixed h-screen w-20 flex items-center justify-center ms-3">
+    <nav
+        class="fixed h-screen w-20 flex items-center justify-center mx-3 bg-transparent"
+    >
         <div
-            class="border border-primary-main-gray rounded-full px-4 bg-primary-main-white h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
+            class="border border-primary-main-gray bg-white rounded-full px-4 h-[calc(100vh-3rem)] py-4 overflow-hidden flex flex-col items-center justify-between gap-4"
         >
             <!-- for the logo -->
             <div class="">
@@ -260,10 +262,8 @@
 {/if}
 
 <main
-    class={[
-        toggleNavigation.toggle ? "ms-90 px-3" : "ms-23 px-3",
-        "min-h-screen bg-primary-main-gray",
-    ]}
+    transition:slide={{ axis: "x", duration: 300 }}
+    class={[toggleNavigation.toggle ? "ms-90 px-3" : "ms-23 px-3", ,]}
 >
     <section>
         {@render children()}

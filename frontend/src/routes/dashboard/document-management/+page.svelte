@@ -1,6 +1,5 @@
 <script lang="ts">
     import { fade, fly, slide } from "svelte/transition";
-    import IconFileCode from "@iconify-svelte/tabler/file-code";
     import IconClose from "@iconify-svelte/tabler/x";
 
     import { createTable, type ColumnDef } from "@tanstack/svelte-table";
@@ -10,7 +9,7 @@
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { PageProps } from "./$types";
     import type { DocumentResponse } from "#lib/types/documents/document_response.ts";
-    import { format, formatISO9075 } from "date-fns";
+    import { formatISO9075 } from "date-fns";
     import IconPlus from "@iconify-svelte/tabler/plus";
     import IconPencil from "@iconify-svelte/tabler/pencil";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
@@ -25,15 +24,6 @@
 
     // opening the file uploading modal
     let toggleFileUpload: boolean = $state(false);
-
-    // for the sample data
-    interface Document {
-        document_name: string;
-        document_type: string;
-        document_size: number; // size in bytes
-        uploaded_by: string;
-        uploaded_date: string;
-    }
 
     const columns: ColumnDef<typeof features, DocumentResponse>[] = [
         {
@@ -102,12 +92,16 @@
         }
 
         if (form?.problem?.detail) {
-            errorText = form?.problem?.detail;
+            errorText = form.problem.detail;
         }
 
         if (form?.problem?.title) {
             errorText = form?.problem?.title;
         }
+    });
+
+    const fieldError = $derived((field: string) => {
+        return form?.problem?.errors?.find((e) => field === e.pointer);
     });
 </script>
 
@@ -124,7 +118,7 @@
                             (e.target as HTMLInputElement).value,
                         )}
                     placeholder="Search all columns"
-                    class="w-full border outline-none px-3 py-2 bg-transparent rounded-full border-gray-400 ring-0"
+                    class="w-xl border outline-none px-3 py-3 bg-transparent rounded-full border-gray-400 ring-0"
                 />
             </div>
 
@@ -180,23 +174,6 @@
                     >
                         PDF <span class="text-xs text-gray-500">(.pdf)</span>
                     </li>
-                    <li
-                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
-                    >
-                        Excel <span class="text-xs text-gray-500">
-                            (.xlsx, .xls)
-                        </span>
-                    </li>
-                    <li
-                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
-                    >
-                        CSV <span class="text-xs text-gray-500">(.csv)</span>
-                    </li>
-                    <li
-                        class="rounded-md bg-gray-100 px-2.5 py-1 font-medium text-gray-800"
-                    >
-                        JSON <span class="text-xs text-gray-500">(.json)</span>
-                    </li>
                 </ul>
             </div>
 
@@ -233,7 +210,8 @@
                                 id="Description"
                                 placeholder="Enter file description..."
                                 value=""
-                                inputError=""
+                                inputError={fieldError("#/document_description")
+                                    ?.detail}
                             />
                         </div>
 
@@ -242,10 +220,13 @@
                                 <input
                                     type="file"
                                     name="file"
-                                    accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"
+                                    accept=".pdf,application/pdf"
                                     class={[
-                                        "outline-none ring-0 border border-gray-200 w-full px-2 py-2 rounded-full",
+                                        "outline-none ring-0 border border-gray-200 w-full px-3 py-3 rounded-full",
                                         form?.message
+                                            ? "border-red-600 bg-red-50"
+                                            : "",
+                                        fieldError("#/file")?.detail
                                             ? "border-red-600 bg-red-50"
                                             : "",
                                     ]}
