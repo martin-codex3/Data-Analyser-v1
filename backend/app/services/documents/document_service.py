@@ -6,7 +6,6 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 from app.models.documents.document_model import Document
 from app.models.tenant_users.tenant_user import TenantUsers
 from app.models.tenants.tenant_model import Tenant
-from app.schemas.documents.document_schema import CreateDocumentSchema
 from app.services.tenant_service import CurrentUser
 
 
@@ -75,11 +74,3 @@ class DocumentService:
         document = statement.scalars().first()
 
         return bool(document)
-
-    async def upload_new_document(
-        self,
-        current_user: CurrentUser,
-        document_data: CreateDocumentSchema,
-        session: AsyncSession,
-    ):
-        """This will create a new upload new document"""

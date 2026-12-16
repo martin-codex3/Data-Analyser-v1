@@ -13,12 +13,14 @@ from app.models.tenants.tenant_model import Tenant
 from app.schemas.documents.document_schema import (
     DocumentResponseSchema,
 )
+from app.services.documents.document_service import DocumentService
 from app.services.tenant_service import CurrentUser
 from app.utils.document_processing import upload_single_document
 from app.utils.document_validator import DocumentValidator
 
 document_router = APIRouter()
 document_validator = DocumentValidator(max_size=25 * 1024 * 1024)
+document_service = DocumentService()
 
 
 @document_router.post(
@@ -42,35 +44,25 @@ async def upload_file(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    statement = await session.execute(
-        select(Tenant)
-        .join(TenantUsers, Tenant.id == TenantUsers.tenant_id)
-        .where(TenantUsers.application_user_id == user_id)
+    tenant = await document_service.get_current_tenant(
+        current_user=current_user, session=session
     )
-
-    tenant = statement.scalars().first()
 
     if not tenant:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Failed to get the tenant"
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Failed to fing the tenant"
         )
 
     # we will check if the document already exists here
-    statement = await session.execute(
-        select(Document).where(
-            Document.document_name == file.filename, Document.tenant_id == tenant.id
-        )
+    document = await document_service.check_document_exists(
+        current_user=current_user, document_name=file.filename, session=session
     )
-
-    document = statement.scalars().first()
 
     if document:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Document already uploaded",
         )
-
-    # we will get the tenant based on the logged in user
 
     # we will first check the document validations
     validations = await document_validator.validate_file(file=file)
@@ -127,13 +119,9 @@ async def get_all_documents(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    statement = await session.execute(
-        select(Tenant)
-        .join(TenantUsers, Tenant.id == TenantUsers.tenant_id)
-        .where(TenantUsers.application_user_id == user_id)
+    tenant = document_service.get_current_tenant(
+        current_user=current_user, session=session
     )
-
-    tenant = statement.scalars().first()
 
     if not tenant:
         raise HTTPException(
@@ -141,9 +129,9 @@ async def get_all_documents(
         )
 
     # we will fetch all the documents
-    statement = await session.execute(select(Document).where(Document.tenant == tenant))
-
-    documents = statement.scalars().all()
+    documents = await document_service.get_all_documents(
+        current_user=current_user, session=session
+    )
 
     return documents
 
